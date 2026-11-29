@@ -28,6 +28,8 @@ from fontTools.agl import UV2AGL
 from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import parse_path
 from font_tools.metrics import apply as apply_vertical_metrics, ink_extents
+from font_tools.ufo import set_font_info
+from font_tools.outline import flatten
 from font_tools.kern import group_kerning, kern_pairs, profile as kern_profile
 from ufoLib2.objects import Anchor, Component
 import unicodedata
@@ -294,7 +296,6 @@ KERN_MIN = 12
 KERN_TARGET = 2 * SIDE
 
 
-
 def stroke(d, stroke_w, tol=CONIC_TOL):
     """Expand a monoline SVG path into a filled, overlap-free pathops.Path."""
     path = pathops.Path()
@@ -493,31 +494,6 @@ def build_glyph(d, stroke_w, name=""):
     return shift(safe_clean(path, name), dx), round(x_max - x_min + 2 * SIDE), dx
 
 
-class _Flat(BasePen):
-    def __init__(self):
-        super().__init__(None)
-        self.contours, self.cur = [], []
-
-    def _moveTo(self, p):
-        self.cur = [p]
-
-    def _lineTo(self, p):
-        self.cur.append(p)
-
-    def _qCurveToOne(self, p1, p2):
-        p0 = self.cur[-1]
-        for i in range(1, 9):
-            t = i / 8.0
-            a, b, c = (1 - t) ** 2, 2 * (1 - t) * t, t * t
-            self.cur.append((a * p0[0] + b * p1[0] + c * p2[0], a * p0[1] + b * p1[1] + c * p2[1]))
-
-    def _closePath(self):
-        self.contours.append(self.cur)
-        self.cur = []
-
-    _endPath = _closePath
-
-
 def draw_contours(pen, contours):
     for start, segs in contours:
         if start is not None:
@@ -529,9 +505,8 @@ def draw_contours(pen, contours):
 
 def profile(contours, rows):
     """Leftmost and rightmost ink per scanline, widened over KERN_WINDOW."""
-    flat = _Flat()
-    draw_contours(flat, contours)
-    return kern_profile(flat.contours, rows, KERN_WINDOW, KERN_ROWS_STEP)
+    polylines = flatten(lambda pen: draw_contours(pen, contours))
+    return kern_profile(polylines, rows, KERN_WINDOW, KERN_ROWS_STEP)
 
 
 def auto_kern(glyphs):
@@ -547,9 +522,7 @@ def offset(contours, dx, dy):
 
 
 def ink_x(contours):
-    flat = _Flat()
-    draw_contours(flat, contours)
-    xs = [p[0] for c in flat.contours for p in c]
+    xs = [p[0] for c in flatten(lambda pen: draw_contours(pen, contours)) for p in c]
     return min(xs), max(xs)
 
 
@@ -658,36 +631,13 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     asc, desc = metrics
     ufo = ufoLib2.Font()
     info = ufo.info
-    info.familyName = FAMILY
-    info.styleName = style
-    if style in ("Regular", "Bold"):
-        info.styleMapFamilyName = FAMILY
-        info.styleMapStyleName = style.lower()
-    else:
-        info.styleMapFamilyName = f"{FAMILY} {style}"
-        info.styleMapStyleName = "regular"
-    major, minor = VERSION.split(".")
-    info.versionMajor, info.versionMinor = int(major), int(minor)
-    info.copyright = COPYRIGHT
-    info.openTypeNameDesigner = "RV"
-    info.openTypeNameManufacturer = f"The {FAMILY} Project Authors"
-    info.openTypeNameManufacturerURL = REPO_URL
-    info.openTypeNameLicense = ("This Font Software is licensed under the SIL Open Font License, Version 1.1. "
-                                "This license is available with a FAQ at: https://openfontlicense.org")
-    info.openTypeNameLicenseURL = "https://openfontlicense.org"
+    set_font_info(info, family=FAMILY, style=style, version=VERSION, repo="font-arclight", vendor="ARCL", weight=weight_class, wws=False)
     info.openTypeNameDescription = "Monoline arc typeface: every glyph is one stroked centre line."
     info.unitsPerEm = UPM
     apply_vertical_metrics(info, asc, desc, UPM)
     info.xHeight, info.capHeight = 384, 704
-    info.openTypeOS2Selection = [7]            # USE_TYPO_METRICS
-    info.openTypeOS2Type = []
-    info.openTypeOS2VendorID = "ARCL"
-    info.openTypeOS2WeightClass = weight_class
-    info.openTypeOS2WidthClass = 5
-    info.postscriptUnderlinePosition = -120
     info.postscriptUnderlineThickness = UNDERLINE   # one value for the family (opentype/family/underline_thickness)
     info.postscriptIsFixedPitch = False
-    info.postscriptFontName = f"{FAMILY}-{style}"
 
     order = [".notdef"] + W["order"]
     g = ufo.newGlyph(".notdef")
