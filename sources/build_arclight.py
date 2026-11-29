@@ -27,6 +27,7 @@ from fontTools.pens.transformPen import TransformPen
 from fontTools.agl import UV2AGL
 from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import parse_path
+from font_tools.metrics import apply as apply_vertical_metrics, ink_extents
 from ufoLib2.objects import Anchor, Component
 import unicodedata
 
@@ -291,7 +292,6 @@ KERN_MAX = 160
 KERN_MIN = 12
 KERN_TARGET = 2 * SIDE
 
-MIN_LINE_HEIGHT = 1.2   # em, Google Fonts guidance
 
 
 def stroke(d, stroke_w, tol=CONIC_TOL):
@@ -651,16 +651,10 @@ def build_weight(stroke_w):
 
 
 def vertical_metrics(weights):
-    """Clear every glyph in every weight; keep the line height at least MIN_LINE_HEIGHT em."""
+    """Ink extents of every glyph in every weight (font_tools.metrics pads the line to 1.2 em)."""
     ys = [p[1] for W in weights.values() for contours, _ in W["glyphs"].values()
           for s, segs in contours for p in _points(s, segs)]
-    asc = int(math.ceil(max(ys) / 10.0) * 10)
-    desc = int(math.floor(min(ys) / 10.0) * 10)
-    if asc - desc < MIN_LINE_HEIGHT * UPM:
-        extra = int(MIN_LINE_HEIGHT * UPM) - (asc - desc)
-        asc += extra - extra // 2
-        desc -= extra // 2
-    return asc, desc
+    return ink_extents(min(ys), max(ys))
 
 
 def features():
@@ -709,11 +703,8 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     info.openTypeNameLicenseURL = "https://openfontlicense.org"
     info.openTypeNameDescription = "Monoline arc typeface: every glyph is one stroked centre line."
     info.unitsPerEm = UPM
-    info.ascender, info.descender = asc, desc
+    apply_vertical_metrics(info, asc, desc, UPM)
     info.xHeight, info.capHeight = 384, 704
-    info.openTypeHheaAscender, info.openTypeHheaDescender, info.openTypeHheaLineGap = asc, desc, 0
-    info.openTypeOS2TypoAscender, info.openTypeOS2TypoDescender, info.openTypeOS2TypoLineGap = asc, desc, 0
-    info.openTypeOS2WinAscent, info.openTypeOS2WinDescent = asc, -desc
     info.openTypeOS2Selection = [7]            # USE_TYPO_METRICS
     info.openTypeOS2Type = []
     info.openTypeOS2VendorID = "ARCL"
