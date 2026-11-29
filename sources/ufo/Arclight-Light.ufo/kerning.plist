@@ -52,6 +52,8 @@
       <integer>-64</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -170,8 +172,6 @@
       <integer>-64</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -199,6 +199,8 @@
       <integer>-68</integer>
       <key>divide</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-16</integer>
       <key>endash</key>
@@ -253,8 +255,6 @@
       <integer>-12</integer>
       <key>trademark</key>
       <integer>-24</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-16</integer>
     </dict>
@@ -274,6 +274,8 @@
       <integer>-104</integer>
       <key>degree</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-46</integer>
       <key>exclam</key>
@@ -314,8 +316,6 @@
       <integer>-16</integer>
       <key>trademark</key>
       <integer>-70</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-34</integer>
     </dict>
@@ -351,6 +351,8 @@
       <integer>-24</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-12</integer>
       <key>emdash</key>
@@ -425,8 +427,6 @@
       <integer>-130</integer>
       <key>trademark</key>
       <integer>-68</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-14</integer>
       <key>x</key>
@@ -490,6 +490,8 @@
       <integer>-74</integer>
       <key>dollar</key>
       <integer>-82</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-42</integer>
       <key>ellipsis</key>
@@ -642,8 +644,6 @@
       <integer>-26</integer>
       <key>two</key>
       <integer>-28</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-32</integer>
       <key>v</key>
@@ -657,14 +657,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>Hbar</key>
     <dict>
@@ -714,6 +714,8 @@
       <integer>-38</integer>
       <key>divide</key>
       <integer>-46</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>ellipsis</key>
       <integer>-46</integer>
       <key>emdash</key>
@@ -832,8 +834,6 @@
       <integer>-46</integer>
       <key>trademark</key>
       <integer>-46</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>v</key>
       <integer>-46</integer>
       <key>x</key>
@@ -843,6 +843,8 @@
     <dict>
       <key>comma</key>
       <integer>-80</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-20</integer>
       <key>exclam</key>
@@ -859,8 +861,6 @@
       <integer>-80</integer>
       <key>slash</key>
       <integer>-54</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>Lcaron</key>
     <dict>
@@ -922,6 +922,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -1060,8 +1062,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>yen</key>
@@ -1127,6 +1127,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -1265,8 +1267,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>yen</key>
@@ -1280,6 +1280,8 @@
       <integer>-32</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>public.kern2.T</key>
@@ -1292,8 +1294,6 @@
       <integer>-22</integer>
       <key>trademark</key>
       <integer>-22</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>OE</key>
     <dict>
@@ -1345,6 +1345,8 @@
       <integer>-66</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -1463,8 +1465,6 @@
       <integer>-66</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -1482,6 +1482,8 @@
       <integer>-18</integer>
       <key>comma</key>
       <integer>-86</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-28</integer>
       <key>exclam</key>
@@ -1514,8 +1516,6 @@
       <integer>-18</integer>
       <key>underscore</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-18</integer>
     </dict>
@@ -1561,6 +1561,8 @@
       <integer>-38</integer>
       <key>divide</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-126</integer>
       <key>ellipsis</key>
       <integer>-138</integer>
       <key>emdash</key>
@@ -1639,13 +1641,13 @@
       <integer>-28</integer>
       <key>trademark</key>
       <integer>-28</integer>
-      <key>uni0237</key>
-      <integer>-126</integer>
     </dict>
     <key>Q</key>
     <dict>
       <key>backslash</key>
       <integer>-56</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>greater</key>
       <integer>-14</integer>
       <key>j</key>
@@ -1658,8 +1660,6 @@
       <integer>-52</integer>
       <key>trademark</key>
       <integer>-52</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>yen</key>
       <integer>-20</integer>
     </dict>
@@ -1689,6 +1689,8 @@
       <integer>-12</integer>
       <key>degree</key>
       <integer>-36</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -1743,8 +1745,6 @@
       <integer>-30</integer>
       <key>trademark</key>
       <integer>-90</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-46</integer>
     </dict>
@@ -1778,6 +1778,8 @@
       <integer>-28</integer>
       <key>divide</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-128</integer>
       <key>eight</key>
       <integer>-12</integer>
       <key>ellipsis</key>
@@ -1850,8 +1852,6 @@
       <integer>-104</integer>
       <key>sterling</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-128</integer>
     </dict>
     <key>X</key>
     <dict>
@@ -1901,6 +1901,8 @@
       <integer>-122</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -2019,8 +2021,6 @@
       <integer>-118</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -2052,6 +2052,8 @@
       <integer>-122</integer>
       <key>dollar</key>
       <integer>-50</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-74</integer>
       <key>exclam</key>
@@ -2118,8 +2120,6 @@
       <integer>-28</integer>
       <key>two</key>
       <integer>-74</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-22</integer>
       <key>yen</key>
@@ -2150,6 +2150,8 @@
       <key>dcroat</key>
       <integer>-28</integer>
       <key>degree</key>
+      <integer>-120</integer>
+      <key>dotlessj</key>
       <integer>-120</integer>
       <key>eth</key>
       <integer>-24</integer>
@@ -2215,8 +2217,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-92</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-54</integer>
     </dict>
@@ -2246,6 +2246,8 @@
       <integer>-30</integer>
       <key>degree</key>
       <integer>-56</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-16</integer>
       <key>eth</key>
@@ -2330,8 +2332,6 @@
       <integer>-102</integer>
       <key>two</key>
       <integer>-20</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-66</integer>
     </dict>
@@ -2359,6 +2359,8 @@
       <integer>-28</integer>
       <key>dcroat</key>
       <integer>-28</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-16</integer>
       <key>eth</key>
@@ -2429,8 +2431,6 @@
       <integer>-138</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-70</integer>
     </dict>
@@ -2466,6 +2466,8 @@
       <integer>-36</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-110</integer>
       <key>endash</key>
@@ -2520,8 +2522,6 @@
       <integer>-150</integer>
       <key>sterling</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>at</key>
     <dict>
@@ -2543,6 +2543,8 @@
       <integer>-60</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>ellipsis</key>
       <integer>-36</integer>
       <key>exclam</key>
@@ -2605,8 +2607,6 @@
       <integer>-104</integer>
       <key>two</key>
       <integer>-24</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>yen</key>
       <integer>-40</integer>
     </dict>
@@ -2636,6 +2636,8 @@
       <integer>-72</integer>
       <key>degree</key>
       <integer>-138</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-12</integer>
       <key>exclam</key>
@@ -2714,8 +2716,6 @@
       <integer>-138</integer>
       <key>two</key>
       <integer>-30</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-24</integer>
       <key>yen</key>
@@ -2779,6 +2779,8 @@
       <integer>-102</integer>
       <key>dollar</key>
       <integer>-28</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-36</integer>
       <key>emdash</key>
@@ -2915,8 +2917,6 @@
       <integer>-26</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-72</integer>
       <key>yen</key>
@@ -2926,10 +2926,10 @@
     </dict>
     <key>bar</key>
     <dict>
+      <key>dotlessj</key>
+      <integer>-96</integer>
       <key>j</key>
       <integer>-74</integer>
-      <key>uni0237</key>
-      <integer>-96</integer>
     </dict>
     <key>braceleft</key>
     <dict>
@@ -2981,6 +2981,8 @@
       <integer>-92</integer>
       <key>dollar</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -3101,8 +3103,6 @@
       <integer>-94</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -3140,6 +3140,8 @@
       <integer>-16</integer>
       <key>degree</key>
       <integer>-64</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>eight</key>
       <integer>-22</integer>
       <key>ellipsis</key>
@@ -3236,8 +3238,6 @@
       <integer>-72</integer>
       <key>two</key>
       <integer>-66</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>yen</key>
       <integer>-68</integer>
     </dict>
@@ -3289,6 +3289,8 @@
       <integer>-136</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>eight</key>
       <integer>-20</integer>
       <key>emdash</key>
@@ -3405,8 +3407,6 @@
       <integer>-136</integer>
       <key>three</key>
       <integer>-12</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>v</key>
       <integer>-60</integer>
       <key>zero</key>
@@ -3418,6 +3418,8 @@
       <integer>-18</integer>
       <key>comma</key>
       <integer>-64</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>questiondown</key>
@@ -3428,8 +3430,6 @@
       <integer>-64</integer>
       <key>slash</key>
       <integer>-24</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>bullet</key>
     <dict>
@@ -3449,6 +3449,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-12</integer>
       <key>exclam</key>
@@ -3501,8 +3503,6 @@
       <integer>-140</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-44</integer>
     </dict>
@@ -3528,6 +3528,8 @@
       <integer>-18</integer>
       <key>degree</key>
       <integer>-116</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>eth</key>
@@ -3600,8 +3602,6 @@
       <integer>-154</integer>
       <key>underscore</key>
       <integer>-52</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-88</integer>
     </dict>
@@ -3617,6 +3617,8 @@
       <integer>-118</integer>
       <key>comma</key>
       <integer>-54</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>four</key>
       <integer>-16</integer>
       <key>guillemotright</key>
@@ -3659,8 +3661,6 @@
       <integer>-12</integer>
       <key>seven</key>
       <integer>-148</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>yen</key>
       <integer>-44</integer>
     </dict>
@@ -3698,6 +3698,8 @@
       <integer>-64</integer>
       <key>divide</key>
       <integer>-118</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>exclamdown</key>
       <integer>-28</integer>
       <key>f</key>
@@ -3766,8 +3768,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-134</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-36</integer>
       <key>yen</key>
@@ -3791,6 +3791,8 @@
       <integer>-132</integer>
       <key>degree</key>
       <integer>-34</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-72</integer>
       <key>exclam</key>
@@ -3839,8 +3841,6 @@
       <integer>-26</integer>
       <key>trademark</key>
       <integer>-90</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-44</integer>
     </dict>
@@ -3848,14 +3848,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>dcaron</key>
     <dict>
@@ -3909,6 +3909,8 @@
       <integer>-82</integer>
       <key>dollar</key>
       <integer>-28</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>ellipsis</key>
@@ -4057,8 +4059,6 @@
       <integer>-12</integer>
       <key>two</key>
       <integer>-16</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-16</integer>
       <key>v</key>
@@ -4118,6 +4118,8 @@
       <integer>-92</integer>
       <key>dollar</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>ellipsis</key>
       <integer>-92</integer>
       <key>emdash</key>
@@ -4242,8 +4244,6 @@
       <integer>-92</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>v</key>
       <integer>-92</integer>
       <key>x</key>
@@ -4360,6 +4360,8 @@
       <integer>-114</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -4442,8 +4444,6 @@
       <integer>-160</integer>
       <key>two</key>
       <integer>-112</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-110</integer>
     </dict>
@@ -4467,6 +4467,8 @@
       <integer>-66</integer>
       <key>divide</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-116</integer>
       <key>emdash</key>
       <integer>-12</integer>
       <key>endash</key>
@@ -4517,10 +4519,37 @@
       <integer>-82</integer>
       <key>underscore</key>
       <integer>-88</integer>
-      <key>uni0237</key>
-      <integer>-116</integer>
       <key>x</key>
       <integer>-20</integer>
+    </dict>
+    <key>dotlessj</key>
+    <dict>
+      <key>Hbar</key>
+      <integer>-46</integer>
+      <key>backslash</key>
+      <integer>-98</integer>
+      <key>hbar</key>
+      <integer>-64</integer>
+      <key>one</key>
+      <integer>-102</integer>
+      <key>paragraph</key>
+      <integer>-30</integer>
+      <key>percent</key>
+      <integer>-34</integer>
+      <key>public.kern2.S</key>
+      <integer>-12</integer>
+      <key>public.kern2.T</key>
+      <integer>-160</integer>
+      <key>public.kern2.Y</key>
+      <integer>-68</integer>
+      <key>public.kern2.i</key>
+      <integer>-16</integer>
+      <key>question</key>
+      <integer>-120</integer>
+      <key>seven</key>
+      <integer>-146</integer>
+      <key>yen</key>
+      <integer>-42</integer>
     </dict>
     <key>eight</key>
     <dict>
@@ -4546,6 +4575,8 @@
       <integer>-70</integer>
       <key>divide</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-14</integer>
       <key>endash</key>
@@ -4600,8 +4631,6 @@
       <integer>-16</integer>
       <key>trademark</key>
       <integer>-42</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-20</integer>
       <key>yen</key>
@@ -4649,6 +4678,8 @@
       <integer>-12</integer>
       <key>divide</key>
       <integer>-124</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>exclamdown</key>
       <integer>-26</integer>
       <key>f</key>
@@ -4733,8 +4764,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-134</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-42</integer>
       <key>yen</key>
@@ -4762,6 +4791,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>exclam</key>
@@ -4816,8 +4847,6 @@
       <integer>-138</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-108</integer>
     </dict>
@@ -4841,6 +4870,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>exclam</key>
@@ -4895,8 +4926,6 @@
       <integer>-140</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-110</integer>
     </dict>
@@ -4914,6 +4943,8 @@
       <integer>-138</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>exclam</key>
       <integer>-28</integer>
       <key>greater</key>
@@ -4952,8 +4983,6 @@
       <integer>-140</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -4977,6 +5006,8 @@
       <integer>-70</integer>
       <key>degree</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>hbar</key>
       <integer>-20</integer>
       <key>j</key>
@@ -5037,8 +5068,6 @@
       <integer>-26</integer>
       <key>underscore</key>
       <integer>-106</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-18</integer>
     </dict>
@@ -5096,6 +5125,8 @@
       <integer>-28</integer>
       <key>divide</key>
       <integer>-28</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>emdash</key>
       <integer>-28</integer>
       <key>endash</key>
@@ -5218,8 +5249,6 @@
       <integer>-28</integer>
       <key>trademark</key>
       <integer>-28</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>v</key>
       <integer>-28</integer>
       <key>yen</key>
@@ -5253,6 +5282,8 @@
       <integer>-12</integer>
       <key>dcroat</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-28</integer>
       <key>eight</key>
       <integer>-16</integer>
       <key>ellipsis</key>
@@ -5325,8 +5356,6 @@
       <integer>-30</integer>
       <key>underscore</key>
       <integer>-28</integer>
-      <key>uni0237</key>
-      <integer>-28</integer>
       <key>yen</key>
       <integer>-50</integer>
     </dict>
@@ -5382,6 +5411,8 @@
       <integer>-46</integer>
       <key>dollar</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-12</integer>
       <key>ellipsis</key>
@@ -5506,8 +5537,6 @@
       <integer>-46</integer>
       <key>tcaron</key>
       <integer>-46</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>v</key>
       <integer>-46</integer>
       <key>x</key>
@@ -5531,6 +5560,8 @@
       <integer>-14</integer>
       <key>divide</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-12</integer>
       <key>endash</key>
@@ -5601,8 +5632,6 @@
       <integer>-20</integer>
       <key>underscore</key>
       <integer>-94</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-14</integer>
     </dict>
@@ -5642,6 +5671,8 @@
       <integer>-82</integer>
       <key>dollar</key>
       <integer>-86</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>ellipsis</key>
       <integer>-82</integer>
       <key>emdash</key>
@@ -5744,8 +5775,6 @@
       <integer>-82</integer>
       <key>two</key>
       <integer>-84</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>x</key>
       <integer>-70</integer>
       <key>yen</key>
@@ -5785,6 +5814,8 @@
       <integer>-92</integer>
       <key>divide</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-22</integer>
       <key>endash</key>
@@ -5881,8 +5912,6 @@
       <integer>-116</integer>
       <key>two</key>
       <integer>-22</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-16</integer>
       <key>yen</key>
@@ -5914,6 +5943,8 @@
       <integer>-12</integer>
       <key>degree</key>
       <integer>-86</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-16</integer>
       <key>ellipsis</key>
@@ -5996,8 +6027,6 @@
       <integer>-118</integer>
       <key>two</key>
       <integer>-36</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-48</integer>
     </dict>
@@ -6027,6 +6056,8 @@
       <integer>-32</integer>
       <key>divide</key>
       <integer>-50</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-34</integer>
       <key>emdash</key>
@@ -6091,8 +6122,6 @@
       <integer>-22</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-12</integer>
       <key>x</key>
@@ -6122,6 +6151,8 @@
       <integer>-92</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -6200,8 +6231,6 @@
       <integer>-132</integer>
       <key>two</key>
       <integer>-52</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-50</integer>
     </dict>
@@ -6231,6 +6260,8 @@
       <integer>-34</integer>
       <key>divide</key>
       <integer>-50</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-34</integer>
       <key>emdash</key>
@@ -6295,8 +6326,6 @@
       <integer>-22</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-12</integer>
       <key>x</key>
@@ -6326,6 +6355,8 @@
       <integer>-92</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -6404,8 +6435,6 @@
       <integer>-132</integer>
       <key>two</key>
       <integer>-50</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-48</integer>
     </dict>
@@ -6429,6 +6458,8 @@
       <integer>-40</integer>
       <key>degree</key>
       <integer>-160</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>f</key>
       <integer>-20</integer>
       <key>hbar</key>
@@ -6485,8 +6516,6 @@
       <integer>-24</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -6510,6 +6539,8 @@
       <integer>-40</integer>
       <key>degree</key>
       <integer>-160</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>f</key>
       <integer>-20</integer>
       <key>hbar</key>
@@ -6566,8 +6597,6 @@
       <integer>-24</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -6591,6 +6620,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>exclam</key>
@@ -6645,8 +6676,6 @@
       <integer>-140</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-110</integer>
     </dict>
@@ -6719,6 +6748,8 @@
       <integer>-82</integer>
       <key>dollar</key>
       <integer>-30</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>ellipsis</key>
@@ -6867,8 +6898,6 @@
       <integer>-12</integer>
       <key>two</key>
       <integer>-16</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-16</integer>
       <key>v</key>
@@ -6914,6 +6943,8 @@
       <integer>-56</integer>
       <key>divide</key>
       <integer>-126</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-160</integer>
       <key>endash</key>
@@ -6988,8 +7019,6 @@
       <integer>-16</integer>
       <key>tcaron</key>
       <integer>-134</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-40</integer>
       <key>zero</key>
@@ -7027,6 +7056,8 @@
       <integer>-54</integer>
       <key>degree</key>
       <integer>-78</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-78</integer>
       <key>eth</key>
@@ -7097,8 +7128,6 @@
       <integer>-78</integer>
       <key>trademark</key>
       <integer>-78</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-48</integer>
     </dict>
@@ -7122,6 +7151,8 @@
       <integer>-40</integer>
       <key>divide</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-12</integer>
       <key>endash</key>
@@ -7180,8 +7211,6 @@
       <integer>-148</integer>
       <key>tcaron</key>
       <integer>-38</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -7205,6 +7234,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>exclam</key>
@@ -7259,8 +7290,6 @@
       <integer>-140</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-110</integer>
     </dict>
@@ -7290,6 +7319,8 @@
       <integer>-16</integer>
       <key>divide</key>
       <integer>-46</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-46</integer>
       <key>endash</key>
@@ -7342,8 +7373,6 @@
       <integer>-36</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-18</integer>
       <key>yen</key>
@@ -7391,6 +7420,8 @@
       <integer>-40</integer>
       <key>divide</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-124</integer>
       <key>ellipsis</key>
       <integer>-156</integer>
       <key>emdash</key>
@@ -7469,8 +7500,6 @@
       <integer>-20</integer>
       <key>trademark</key>
       <integer>-32</integer>
-      <key>uni0237</key>
-      <integer>-124</integer>
       <key>yen</key>
       <integer>-12</integer>
     </dict>
@@ -7502,6 +7531,8 @@
       <integer>-14</integer>
       <key>divide</key>
       <integer>-72</integer>
+      <key>dotlessj</key>
+      <integer>-128</integer>
       <key>ellipsis</key>
       <integer>-88</integer>
       <key>emdash</key>
@@ -7568,8 +7599,6 @@
       <integer>-12</integer>
       <key>trademark</key>
       <integer>-56</integer>
-      <key>uni0237</key>
-      <integer>-128</integer>
       <key>x</key>
       <integer>-60</integer>
       <key>yen</key>
@@ -7601,6 +7630,8 @@
       <integer>-122</integer>
       <key>dollar</key>
       <integer>-50</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-76</integer>
       <key>exclam</key>
@@ -7669,8 +7700,6 @@
       <integer>-76</integer>
       <key>underscore</key>
       <integer>-146</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-22</integer>
       <key>yen</key>
@@ -7680,14 +7709,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>ordfeminine</key>
     <dict>
@@ -7725,6 +7754,8 @@
       <integer>-16</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eth</key>
       <integer>-52</integer>
       <key>exclam</key>
@@ -7791,8 +7822,6 @@
       <integer>-18</integer>
       <key>trademark</key>
       <integer>-16</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-16</integer>
     </dict>
@@ -7828,6 +7857,8 @@
       <integer>-46</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eth</key>
       <integer>-52</integer>
       <key>exclam</key>
@@ -7882,8 +7913,6 @@
       <integer>-82</integer>
       <key>trademark</key>
       <integer>-12</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>oslash</key>
     <dict>
@@ -7909,6 +7938,8 @@
       <integer>-50</integer>
       <key>divide</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-20</integer>
       <key>emdash</key>
@@ -7971,8 +8002,6 @@
       <integer>-82</integer>
       <key>underscore</key>
       <integer>-116</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -8000,6 +8029,8 @@
       <integer>-28</integer>
       <key>comma</key>
       <integer>-72</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-12</integer>
       <key>exclam</key>
@@ -8066,8 +8097,6 @@
       <integer>-30</integer>
       <key>underscore</key>
       <integer>-138</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-24</integer>
       <key>yen</key>
@@ -8077,14 +8106,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>parenleft</key>
     <dict>
@@ -8136,6 +8165,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -8254,8 +8285,6 @@
       <integer>-142</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -8277,6 +8306,8 @@
       <integer>-118</integer>
       <key>degree</key>
       <integer>-28</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-58</integer>
       <key>exclam</key>
@@ -8321,8 +8352,6 @@
       <integer>-22</integer>
       <key>trademark</key>
       <integer>-90</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -8362,6 +8391,8 @@
       <integer>-50</integer>
       <key>divide</key>
       <integer>-112</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>emdash</key>
       <integer>-160</integer>
       <key>endash</key>
@@ -8466,8 +8497,6 @@
       <integer>-36</integer>
       <key>underscore</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>v</key>
       <integer>-12</integer>
       <key>x</key>
@@ -8519,6 +8548,8 @@
       <integer>-12</integer>
       <key>divide</key>
       <integer>-126</integer>
+      <key>dotlessj</key>
+      <integer>-122</integer>
       <key>exclamdown</key>
       <integer>-28</integer>
       <key>f</key>
@@ -8609,8 +8640,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-136</integer>
-      <key>uni0237</key>
-      <integer>-122</integer>
       <key>v</key>
       <integer>-42</integer>
       <key>yen</key>
@@ -8638,6 +8667,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-12</integer>
       <key>exclam</key>
@@ -8690,8 +8721,6 @@
       <integer>-140</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-46</integer>
     </dict>
@@ -8719,6 +8748,8 @@
       <integer>-138</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -8801,8 +8832,6 @@
       <integer>-160</integer>
       <key>two</key>
       <integer>-140</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-110</integer>
     </dict>
@@ -8812,6 +8841,8 @@
       <integer>-50</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>public.kern2.T</key>
@@ -8826,8 +8857,6 @@
       <integer>-44</integer>
       <key>trademark</key>
       <integer>-44</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-18</integer>
     </dict>
@@ -8863,6 +8892,8 @@
       <integer>-24</integer>
       <key>divide</key>
       <integer>-110</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-12</integer>
       <key>emdash</key>
@@ -8935,8 +8966,6 @@
       <integer>-132</integer>
       <key>trademark</key>
       <integer>-68</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-14</integer>
       <key>x</key>
@@ -8958,6 +8987,8 @@
       <integer>-104</integer>
       <key>degree</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-46</integer>
       <key>exclam</key>
@@ -8998,8 +9029,6 @@
       <integer>-16</integer>
       <key>trademark</key>
       <integer>-70</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-34</integer>
     </dict>
@@ -9053,6 +9082,8 @@
       <integer>-74</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -9171,8 +9202,6 @@
       <integer>-74</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>zero</key>
@@ -9196,6 +9225,8 @@
       <integer>-132</integer>
       <key>degree</key>
       <integer>-58</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>ellipsis</key>
       <integer>-74</integer>
       <key>exclam</key>
@@ -9262,8 +9293,6 @@
       <integer>-126</integer>
       <key>two</key>
       <integer>-60</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -9271,14 +9300,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>public.kern1.K</key>
     <dict>
@@ -9326,6 +9355,8 @@
       <integer>-22</integer>
       <key>divide</key>
       <integer>-160</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-18</integer>
       <key>emdash</key>
@@ -9440,8 +9471,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-138</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-56</integer>
       <key>zero</key>
@@ -9507,6 +9536,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -9645,8 +9676,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>yen</key>
@@ -9658,14 +9687,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>public.kern1.O</key>
     <dict>
@@ -9679,6 +9708,8 @@
       <integer>-52</integer>
       <key>comma</key>
       <integer>-86</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-28</integer>
       <key>exclam</key>
@@ -9709,8 +9740,6 @@
       <integer>-62</integer>
       <key>trademark</key>
       <integer>-52</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-20</integer>
     </dict>
@@ -9772,6 +9801,8 @@
       <integer>-152</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -9910,8 +9941,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>yen</key>
@@ -9947,6 +9976,8 @@
       <integer>-36</integer>
       <key>divide</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>emdash</key>
       <integer>-14</integer>
       <key>endash</key>
@@ -10031,8 +10062,6 @@
       <integer>-36</integer>
       <key>two</key>
       <integer>-26</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>x</key>
       <integer>-18</integer>
       <key>yen</key>
@@ -10096,6 +10125,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-98</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-42</integer>
       <key>ellipsis</key>
@@ -10248,8 +10279,6 @@
       <integer>-26</integer>
       <key>two</key>
       <integer>-30</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-34</integer>
       <key>v</key>
@@ -10263,6 +10292,8 @@
     <dict>
       <key>comma</key>
       <integer>-86</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-28</integer>
       <key>exclam</key>
@@ -10279,13 +10310,13 @@
       <integer>-86</integer>
       <key>slash</key>
       <integer>-62</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>public.kern1.W</key>
     <dict>
       <key>comma</key>
       <integer>-108</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-50</integer>
       <key>exclam</key>
@@ -10302,8 +10333,6 @@
       <integer>-108</integer>
       <key>slash</key>
       <integer>-72</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>public.kern1.Y</key>
     <dict>
@@ -10355,6 +10384,8 @@
       <integer>-110</integer>
       <key>dollar</key>
       <integer>-26</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-20</integer>
       <key>ellipsis</key>
@@ -10485,8 +10516,6 @@
       <integer>-70</integer>
       <key>two</key>
       <integer>-12</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-12</integer>
       <key>v</key>
@@ -10548,6 +10577,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-22</integer>
       <key>emdash</key>
@@ -10668,8 +10699,6 @@
       <integer>-142</integer>
       <key>three</key>
       <integer>-12</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-60</integer>
       <key>zero</key>
@@ -10683,6 +10712,8 @@
       <integer>-98</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>hbar</key>
       <integer>-64</integer>
       <key>j</key>
@@ -10709,8 +10740,6 @@
       <integer>-40</integer>
       <key>seven</key>
       <integer>-148</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -10734,6 +10763,8 @@
       <integer>-18</integer>
       <key>dcroat</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>eth</key>
@@ -10794,8 +10825,6 @@
       <integer>-154</integer>
       <key>underscore</key>
       <integer>-52</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-88</integer>
     </dict>
@@ -10807,6 +10836,8 @@
       <integer>-98</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>hbar</key>
       <integer>-64</integer>
       <key>j</key>
@@ -10833,8 +10864,6 @@
       <integer>-40</integer>
       <key>seven</key>
       <integer>-148</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -10864,6 +10893,8 @@
       <integer>-124</integer>
       <key>dollar</key>
       <integer>-44</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-82</integer>
       <key>exclam</key>
@@ -10942,8 +10973,6 @@
       <integer>-80</integer>
       <key>underscore</key>
       <integer>-112</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-20</integer>
       <key>yen</key>
@@ -11022,6 +11051,8 @@
       <integer>-22</integer>
       <key>divide</key>
       <integer>-24</integer>
+      <key>dotlessj</key>
+      <integer>-138</integer>
       <key>ellipsis</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -11130,8 +11161,6 @@
       <integer>-18</integer>
       <key>trademark</key>
       <integer>-82</integer>
-      <key>uni0237</key>
-      <integer>-138</integer>
       <key>v</key>
       <integer>-18</integer>
       <key>x</key>
@@ -11161,6 +11190,8 @@
       <integer>-22</integer>
       <key>degree</key>
       <integer>-160</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-20</integer>
       <key>eth</key>
@@ -11235,8 +11266,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-80</integer>
     </dict>
@@ -11244,14 +11273,14 @@
     <dict>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>j</key>
       <integer>-74</integer>
       <key>quotedblbase</key>
       <integer>-40</integer>
       <key>quotesinglbase</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>public.kern1.n</key>
     <dict>
@@ -11271,6 +11300,8 @@
       <integer>-14</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>f</key>
       <integer>-20</integer>
       <key>hbar</key>
@@ -11315,8 +11346,6 @@
       <integer>-24</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -11344,6 +11373,8 @@
       <integer>-24</integer>
       <key>comma</key>
       <integer>-70</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>f</key>
       <integer>-20</integer>
       <key>hbar</key>
@@ -11402,8 +11433,6 @@
       <integer>-26</integer>
       <key>underscore</key>
       <integer>-106</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-20</integer>
       <key>yen</key>
@@ -11431,6 +11460,8 @@
       <integer>-160</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-12</integer>
       <key>ellipsis</key>
@@ -11499,8 +11530,6 @@
       <integer>-138</integer>
       <key>two</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-46</integer>
     </dict>
@@ -11538,6 +11567,8 @@
       <integer>-20</integer>
       <key>divide</key>
       <integer>-20</integer>
+      <key>dotlessj</key>
+      <integer>-114</integer>
       <key>emdash</key>
       <integer>-20</integer>
       <key>endash</key>
@@ -11620,8 +11651,6 @@
       <integer>-14</integer>
       <key>tcaron</key>
       <integer>-20</integer>
-      <key>uni0237</key>
-      <integer>-114</integer>
       <key>v</key>
       <integer>-18</integer>
       <key>yen</key>
@@ -11657,6 +11686,8 @@
       <integer>-18</integer>
       <key>degree</key>
       <integer>-124</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>eth</key>
@@ -11735,8 +11766,6 @@
       <integer>-20</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-78</integer>
     </dict>
@@ -11748,6 +11777,8 @@
       <integer>-98</integer>
       <key>comma</key>
       <integer>-40</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>hbar</key>
       <integer>-64</integer>
       <key>j</key>
@@ -11776,8 +11807,6 @@
       <integer>-148</integer>
       <key>underscore</key>
       <integer>-106</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -11795,6 +11824,8 @@
       <integer>-24</integer>
       <key>comma</key>
       <integer>-66</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>hbar</key>
       <integer>-64</integer>
       <key>j</key>
@@ -11831,8 +11862,6 @@
       <integer>-38</integer>
       <key>two</key>
       <integer>-26</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -11846,6 +11875,8 @@
       <integer>-98</integer>
       <key>comma</key>
       <integer>-32</integer>
+      <key>dotlessj</key>
+      <integer>-74</integer>
       <key>hbar</key>
       <integer>-64</integer>
       <key>j</key>
@@ -11882,8 +11913,6 @@
       <integer>-12</integer>
       <key>underscore</key>
       <integer>-26</integer>
-      <key>uni0237</key>
-      <integer>-74</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -11921,6 +11950,8 @@
       <integer>-28</integer>
       <key>dollar</key>
       <integer>-14</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>eth</key>
@@ -11987,8 +12018,6 @@
       <integer>-30</integer>
       <key>three</key>
       <integer>-14</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-78</integer>
     </dict>
@@ -12063,6 +12092,8 @@
       <integer>-38</integer>
       <key>divide</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-126</integer>
       <key>ellipsis</key>
       <integer>-100</integer>
       <key>emdash</key>
@@ -12141,8 +12172,6 @@
       <integer>-26</integer>
       <key>trademark</key>
       <integer>-28</integer>
-      <key>uni0237</key>
-      <integer>-126</integer>
     </dict>
     <key>questiondown</key>
     <dict>
@@ -12204,6 +12233,8 @@
       <integer>-120</integer>
       <key>dollar</key>
       <integer>-96</integer>
+      <key>dotlessj</key>
+      <integer>-20</integer>
       <key>eight</key>
       <integer>-116</integer>
       <key>ellipsis</key>
@@ -12348,8 +12379,6 @@
       <integer>-78</integer>
       <key>trademark</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-20</integer>
       <key>v</key>
       <integer>-120</integer>
       <key>x</key>
@@ -12462,6 +12491,8 @@
       <integer>-66</integer>
       <key>divide</key>
       <integer>-120</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>exclamdown</key>
       <integer>-26</integer>
       <key>f</key>
@@ -12530,8 +12561,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-134</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-36</integer>
       <key>yen</key>
@@ -13117,6 +13146,8 @@
       <integer>-64</integer>
       <key>divide</key>
       <integer>-118</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>exclamdown</key>
       <integer>-28</integer>
       <key>f</key>
@@ -13185,8 +13216,6 @@
       <integer>-18</integer>
       <key>tcaron</key>
       <integer>-134</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-36</integer>
       <key>yen</key>
@@ -13279,6 +13308,8 @@
       <integer>-132</integer>
       <key>degree</key>
       <integer>-34</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-72</integer>
       <key>exclam</key>
@@ -13327,8 +13358,6 @@
       <integer>-26</integer>
       <key>trademark</key>
       <integer>-90</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-44</integer>
     </dict>
@@ -13348,6 +13377,8 @@
       <integer>-12</integer>
       <key>dcroat</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>ellipsis</key>
@@ -13402,8 +13433,6 @@
       <integer>-12</integer>
       <key>two</key>
       <integer>-16</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
     </dict>
     <key>semicolon</key>
     <dict>
@@ -13417,6 +13446,8 @@
       <integer>-118</integer>
       <key>comma</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>four</key>
       <integer>-14</integer>
       <key>guillemotright</key>
@@ -13457,8 +13488,6 @@
       <integer>-18</integer>
       <key>seven</key>
       <integer>-148</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-42</integer>
     </dict>
@@ -13520,6 +13549,8 @@
       <integer>-112</integer>
       <key>dollar</key>
       <integer>-62</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-40</integer>
       <key>ellipsis</key>
@@ -13672,8 +13703,6 @@
       <integer>-26</integer>
       <key>two</key>
       <integer>-30</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-32</integer>
       <key>v</key>
@@ -13711,6 +13740,8 @@
       <integer>-46</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-14</integer>
       <key>exclam</key>
@@ -13785,8 +13816,6 @@
       <integer>-46</integer>
       <key>two</key>
       <integer>-34</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-18</integer>
       <key>yen</key>
@@ -13854,6 +13883,8 @@
       <integer>-108</integer>
       <key>dollar</key>
       <integer>-60</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-46</integer>
       <key>ellipsis</key>
@@ -14010,8 +14041,6 @@
       <integer>-36</integer>
       <key>underscore</key>
       <integer>-160</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-38</integer>
       <key>v</key>
@@ -14081,6 +14110,8 @@
       <integer>-92</integer>
       <key>dollar</key>
       <integer>-16</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-24</integer>
       <key>emdash</key>
@@ -14219,8 +14250,6 @@
       <integer>-14</integer>
       <key>trademark</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-62</integer>
       <key>yen</key>
@@ -14258,6 +14287,8 @@
       <integer>-18</integer>
       <key>degree</key>
       <integer>-46</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-14</integer>
       <key>eth</key>
@@ -14336,8 +14367,6 @@
       <integer>-20</integer>
       <key>trademark</key>
       <integer>-46</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-46</integer>
     </dict>
@@ -14367,6 +14396,8 @@
       <integer>-72</integer>
       <key>degree</key>
       <integer>-138</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-12</integer>
       <key>exclam</key>
@@ -14447,8 +14478,6 @@
       <integer>-30</integer>
       <key>underscore</key>
       <integer>-138</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-24</integer>
       <key>yen</key>
@@ -14484,6 +14513,8 @@
       <integer>-16</integer>
       <key>divide</key>
       <integer>-18</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-18</integer>
       <key>endash</key>
@@ -14576,8 +14607,6 @@
       <integer>-16</integer>
       <key>underscore</key>
       <integer>-102</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-14</integer>
       <key>yen</key>
@@ -14698,6 +14727,8 @@
       <integer>-26</integer>
       <key>dollar</key>
       <integer>-12</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>eight</key>
       <integer>-18</integer>
       <key>emdash</key>
@@ -14784,8 +14815,6 @@
       <integer>-12</integer>
       <key>trademark</key>
       <integer>-36</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>v</key>
       <integer>-12</integer>
       <key>yen</key>
@@ -14803,6 +14832,8 @@
       <integer>-106</integer>
       <key>dollar</key>
       <integer>-96</integer>
+      <key>dotlessj</key>
+      <integer>-114</integer>
       <key>eth</key>
       <integer>-106</integer>
       <key>exclamdown</key>
@@ -14831,37 +14862,6 @@
       <integer>-138</integer>
       <key>three</key>
       <integer>-100</integer>
-      <key>uni0237</key>
-      <integer>-114</integer>
-    </dict>
-    <key>uni0237</key>
-    <dict>
-      <key>Hbar</key>
-      <integer>-46</integer>
-      <key>backslash</key>
-      <integer>-98</integer>
-      <key>hbar</key>
-      <integer>-64</integer>
-      <key>one</key>
-      <integer>-102</integer>
-      <key>paragraph</key>
-      <integer>-30</integer>
-      <key>percent</key>
-      <integer>-34</integer>
-      <key>public.kern2.S</key>
-      <integer>-12</integer>
-      <key>public.kern2.T</key>
-      <integer>-160</integer>
-      <key>public.kern2.Y</key>
-      <integer>-68</integer>
-      <key>public.kern2.i</key>
-      <integer>-16</integer>
-      <key>question</key>
-      <integer>-120</integer>
-      <key>seven</key>
-      <integer>-146</integer>
-      <key>yen</key>
-      <integer>-42</integer>
     </dict>
     <key>uni1E9E</key>
     <dict>
@@ -14897,6 +14897,8 @@
       <integer>-76</integer>
       <key>divide</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>emdash</key>
       <integer>-22</integer>
       <key>endash</key>
@@ -14993,8 +14995,6 @@
       <integer>-106</integer>
       <key>two</key>
       <integer>-22</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>x</key>
       <integer>-16</integer>
       <key>yen</key>
@@ -15014,6 +15014,8 @@
       <integer>-62</integer>
       <key>comma</key>
       <integer>-102</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-42</integer>
       <key>exclam</key>
@@ -15066,8 +15068,6 @@
       <integer>-22</integer>
       <key>two</key>
       <integer>-64</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-44</integer>
     </dict>
@@ -15091,6 +15091,8 @@
       <integer>-22</integer>
       <key>dcroat</key>
       <integer>-22</integer>
+      <key>dotlessj</key>
+      <integer>-118</integer>
       <key>eight</key>
       <integer>-18</integer>
       <key>eth</key>
@@ -15147,8 +15149,6 @@
       <integer>-146</integer>
       <key>six</key>
       <integer>-16</integer>
-      <key>uni0237</key>
-      <integer>-118</integer>
       <key>yen</key>
       <integer>-72</integer>
     </dict>
@@ -15202,6 +15202,8 @@
       <integer>-110</integer>
       <key>dollar</key>
       <integer>-26</integer>
+      <key>dotlessj</key>
+      <integer>-160</integer>
       <key>eight</key>
       <integer>-20</integer>
       <key>ellipsis</key>
@@ -15332,8 +15334,6 @@
       <integer>-70</integer>
       <key>two</key>
       <integer>-12</integer>
-      <key>uni0237</key>
-      <integer>-160</integer>
       <key>uni1E9E</key>
       <integer>-12</integer>
       <key>v</key>
@@ -15355,6 +15355,8 @@
       <integer>-40</integer>
       <key>comma</key>
       <integer>-82</integer>
+      <key>dotlessj</key>
+      <integer>-120</integer>
       <key>ellipsis</key>
       <integer>-22</integer>
       <key>exclam</key>
@@ -15385,8 +15387,6 @@
       <integer>-54</integer>
       <key>trademark</key>
       <integer>-40</integer>
-      <key>uni0237</key>
-      <integer>-120</integer>
       <key>yen</key>
       <integer>-18</integer>
     </dict>

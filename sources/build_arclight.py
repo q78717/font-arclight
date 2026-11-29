@@ -29,6 +29,7 @@ from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import parse_path
 from font_tools.metrics import apply as apply_vertical_metrics, ink_extents
 from font_tools.ufo import set_font_info
+from font_tools.accents import LATIN_CORE_COMPOSITES, ccmp_fea as accent_ccmp_fea, glyph_name as accent_glyph_name, latin_core_composites
 from font_tools.outline import flatten
 from font_tools.kern import group_kerning, kern_pairs, profile as kern_profile
 from ufoLib2.objects import Anchor, Component
@@ -234,34 +235,20 @@ SPACING = {
 
 # Accented letters, built from components (base letter + combining mark). The vertical
 # caron of d l t L is drawn into those glyphs in G instead.
-ACCENTED = ("ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåçèéêëìíîïñòóôõöùúûüýÿ"
-            "ĀāĂăĄąĆćĊċČčĎĒēĖėĘęĚěĞğĠġĢģĪīĮįİĶķĹĺĻļŃńŅņŇňŐőŔŕŘřŚśŞşŠšŤ"
-            "ŪūŮůŰűŲųŴŵŶŷŸŹźŻżŽžȘșȚțẀẁẂẃẄẅỲỳ")
 COPIES = {"\u0110": "\u00D0"}       # Dcroat is drawn exactly like Eth
 ASCENDERS = set("bdfhklt")            # lowercase letters whose top marks sit at cap height
-COMMA_CEDILLA = set("GKLNRklnr")      # cedilla drawn as a comma below (Latvian, Romanian usage)
-OGONEK_X = {"A": 90, "a": 77, "E": 72, "e": 58, "I": 50, "i": 45, "U": 62, "u": 80}   # SVG x
+OGONEK_X = {"A": 90, "a": 77, "E": 72, "e": 58, "I": 50, "i": 45, "\u0131": 45, "U": 62, "u": 80}   # SVG x
+# ď ľ ť Ľ are drawn with their vertical caron (in G), so they are not built as composites.
+DRAWN_CARON = {0x010F, 0x013D, 0x013E, 0x0165}
 
 
 def glyph_name(ch):
-    u = ord(ch)
-    return NAMES.get(ch) or UV2AGL.get(u) or f"uni{u:04X}"
+    return NAMES.get(ch) or accent_glyph_name(ord(ch))
 
-
-def decompose(ch):
-    """Base character and combining mark of a precomposed letter, with this font's
-    substitutions: dotless i under top marks, comma below for the Baltic/Romanian
-    cedilla, a turned comma above for g."""
-    base, mark = unicodedata.normalize("NFD", ch)
-    if mark == "\u0327" and base in COMMA_CEDILLA:
-        mark = "\u0326"
-    if base == "g" and mark in ("\u0326", "\u0327"):
-        mark = "\u0312"
-    if base == "i" and MARKS[mark][1] == "top":
-        base = "\u0131"
-    return base, mark
 
 NAMES = {  # unicode char -> glyph name
+    # marks and dotless j under the names the shared accent rules (font_tools.accents) use
+    "\u0326": "commaaccentcomb", "\u0312": "commaturnedabovecomb", "\u0328": "ogonekcomb", "\u0237": "dotlessj",
     **{c: c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
     "0":"zero","1":"one","2":"two","3":"three","4":"four","5":"five","6":"six",
     "7":"seven","8":"eight","9":"nine",".":"period",",":"comma",":":"colon",
@@ -540,7 +527,7 @@ def build_weight(stroke_w):
     def add(name, ch, contours, adv):
         glyphs[name] = (contours, adv)
         W["order"].append(name)
-        W["unicodes"][name] = [ord(ch), 0xA0] if ch == " " else [ord(ch)]
+        W["unicodes"][name] = [] if ch is None else [ord(ch), 0xA0] if ch == " " else [ord(ch)]
 
     def composite(name, ch, parts, adv):
         add(name, ch, [c for base, dx, dy in parts for c in offset(glyphs[base][0], dx, dy)], adv)
@@ -583,15 +570,17 @@ def build_weight(stroke_w):
                 anchors[name].append(("ogonek", round(OGONEK_X[base] * SCALE + shifts[name]), 0))
         return dict((n, (x, y)) for n, x, y in anchors[name])
 
-    for ch in ACCENTED:
-        base, mark = decompose(ch)
-        kind = MARKS[mark][1]
-        bx, by = letter_anchors(base)[kind]
-        mname = glyph_name(mark)
+    # Which composites exist and what they are made of: font_tools.accents (shared rules).
+    char_of = {glyph_name(m): m for m in MARKS} | {glyph_name(c): c for c in G}
+    comb = {ord(m): glyph_name(m) for m in MARKS}
+    kinds = {glyph_name(m): kind for m, (_, kind) in MARKS.items()}
+    codepoints = [cp for cp in LATIN_CORE_COMPOSITES if cp not in DRAWN_CARON]
+    for name, (cp, bname, parts) in latin_core_composites(comb, kinds, codepoints).items():
+        ((mname, kind),) = parts
+        bx, by = letter_anchors(char_of[bname])[kind]
         mx, my = {n: (x, y) for n, x, y in anchors[mname]}["_" + kind]
-        bname = glyph_name(base)
-        composite(glyph_name(ch), ch, [(bname, 0, 0), (mname, bx - mx, by - my)], glyphs[bname][1])
-        W["groups"].setdefault(bname, [bname]).append(glyph_name(ch))
+        composite(name, None if cp is None else chr(cp), [(bname, 0, 0), (mname, bx - mx, by - my)], glyphs[bname][1])
+        W["groups"].setdefault(bname, [bname]).append(name)
     for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\u0131\u0237":
         letter_anchors(c)          # so base + combining mark sequences position too
     return W
@@ -606,14 +595,11 @@ def vertical_metrics(weights):
 
 def features():
     """languagesystem statements (without them ufo2ft registers mark only under DFLT,
-    so Latin text gets no mark positioning) and ccmp: dotless i/j before top marks.
-    kern and mark come from ufo2ft's feature writers."""
-    top = " ".join(glyph_name(m) for m, (_, kind) in MARKS.items() if kind == "top")
-    return ("languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n\n"
-            f"@TOP_MARKS = [{top}];\n\n"
-            "feature ccmp {\n"
-            f"    sub [i j]' @TOP_MARKS by [{glyph_name(chr(0x131))} {glyph_name(chr(0x237))}];\n"
-            "} ccmp;\n")
+    so Latin text gets no mark positioning) and the shared ccmp (font_tools.accents):
+    dotless i/j/į before top marks, also after bottom marks. kern and mark come from
+    ufo2ft's feature writers."""
+    marks = {glyph_name(m): {"uni": ord(m), "kind": kind} for m, (_, kind) in MARKS.items()}
+    return "languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n\n" + accent_ccmp_fea(marks)
 
 
 def draw_notdef(pen):

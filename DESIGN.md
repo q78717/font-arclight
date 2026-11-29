@@ -54,8 +54,8 @@ font-arclight/
 ## 6. Glyph Set
 - **Coverage**: Google Fonts Latin Core (ASCII, Latin-1, Latin Extended-A, plus quotes, guillemets, bullet, ellipsis, €, ™, −).
 - **Marks**: 14 combining marks (`MARKS`) are skeletons centred on x = 0, drawn at the lowercase position (bottom at SVG y 56). Over capitals and the ascender letters `b d f h k l t` they move up `CASE_RAISE` (52 design units). Spacing accents (`´ ¨ ˆ …`) are the combining mark with sidebearings.
-- **Accented letters** are components: the base letter plus the mark, placed by the base's `top`, `bottom` or `ogonek` anchor. Top marks over `i` use `dotlessi`. The cedilla is drawn as a comma below on `G K L N R k l n r` (Latvian), and `ģ` takes a turned comma above. `ď ľ ť Ľ` have the vertical caron drawn into their skeletons.
-- **Features**: `mark` (from the anchors, so base + combining mark sequences position too), `ccmp` (`i j` become dotless before a top mark) and `kern`. Accented letters are in kerning groups with their base, so they share its pairs.
+- **Accented letters** are components: the base letter plus the mark, placed by the base's `top`, `bottom` or `ogonek` anchor. Which composites exist, what they are made of and their names come from the shared rules in `font_tools.accents` (as in Fjellrune, Rondel and Vektra): top marks over `i` use `dotlessi` (and `iogonek.dotless` for į), the cedilla is a comma below on `G K L N R k l n r` and a turned comma above on `ģ`. `ď ľ ť Ľ` keep the vertical caron drawn into their skeletons, so they are left out of the shared composite list.
+- **Features**: `mark` (from the anchors, so base + combining mark sequences position too), `ccmp` from `font_tools.accents` (`i j į` become dotless before a top mark, also after one or two bottom marks) and `kern`. Accented letters are in kerning groups with their base, so they share its pairs.
 
 ## 7. Build & QA Verification
 - **Build All Artifacts**: `make build` (or `./sources/build.sh`)
@@ -67,4 +67,4 @@ font-arclight/
   - **Short segments**: the 45° pieces of the small round caps and joins are under FontBakery's 0.6% rule (a WARN there).
   - **Jaggy join**: the cusp where the arc of `@` meets its stem.
 - FontBakery 1.1.0 (`googlefonts` profile): 0 ERROR and 0 FAIL in all three weights.
-- The WARNs are: `ď ľ ť Ľ` drawn as outlines rather than with a vertical-caron component (`alt_caron`), no U+25CC dotted circle, `i` + below mark + above mark keeps the dot (`soft_dotted`), language shaping warnings for languages outside Latin Core, contour count, the widths of the math signs, no article, codepoints outside the subsets, the unregistered vendor ID `ARCL`, and short/jaggy segments.
+- The WARNs are: `ď ľ ť Ľ` drawn as outlines rather than with a vertical-caron component (`alt_caron`), no U+25CC dotted circle, language shaping warnings for languages outside Latin Core, contour count, the widths of the math signs, no article, codepoints outside the subsets, the unregistered vendor ID `ARCL`, and short/jaggy segments.

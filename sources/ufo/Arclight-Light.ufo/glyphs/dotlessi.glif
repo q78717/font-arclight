@@ -4,6 +4,7 @@
   <unicode hex="0131"/>
   <anchor x="62" y="474" name="top"/>
   <anchor x="62" y="0" name="bottom"/>
+  <anchor x="62" y="0" name="ogonek"/>
   <outline>
     <contour>
       <point x="78" y="0" type="qcurve" smooth="yes"/>

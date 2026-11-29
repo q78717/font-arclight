@@ -135,7 +135,7 @@
       <string>Hbar</string>
       <string>hbar</string>
       <string>dotlessi</string>
-      <string>uni0237</string>
+      <string>dotlessj</string>
       <string>Lslash</string>
       <string>lslash</string>
       <string>OE</string>
@@ -166,10 +166,10 @@
       <string>uni030A</string>
       <string>uni030B</string>
       <string>uni030C</string>
-      <string>uni0312</string>
-      <string>uni0326</string>
+      <string>commaturnedabovecomb</string>
+      <string>commaaccentcomb</string>
       <string>uni0327</string>
-      <string>uni0328</string>
+      <string>ogonekcomb</string>
       <string>grave</string>
       <string>acute</string>
       <string>circumflex</string>
@@ -261,23 +261,23 @@
       <string>gbreve</string>
       <string>Gdotaccent</string>
       <string>gdotaccent</string>
-      <string>uni0122</string>
-      <string>uni0123</string>
+      <string>Gcommaaccent</string>
+      <string>gcommaaccent</string>
       <string>Imacron</string>
       <string>imacron</string>
       <string>Iogonek</string>
       <string>iogonek</string>
       <string>Idotaccent</string>
-      <string>uni0136</string>
-      <string>uni0137</string>
+      <string>Kcommaaccent</string>
+      <string>kcommaaccent</string>
       <string>Lacute</string>
       <string>lacute</string>
-      <string>uni013B</string>
-      <string>uni013C</string>
+      <string>Lcommaaccent</string>
+      <string>lcommaaccent</string>
       <string>Nacute</string>
       <string>nacute</string>
-      <string>uni0145</string>
-      <string>uni0146</string>
+      <string>Ncommaaccent</string>
+      <string>ncommaaccent</string>
       <string>Ncaron</string>
       <string>ncaron</string>
       <string>Ohungarumlaut</string>
@@ -312,10 +312,10 @@
       <string>zdotaccent</string>
       <string>Zcaron</string>
       <string>zcaron</string>
-      <string>uni0218</string>
-      <string>uni0219</string>
-      <string>uni021A</string>
-      <string>uni021B</string>
+      <string>Scommaaccent</string>
+      <string>scommaaccent</string>
+      <string>Tcommaaccent</string>
+      <string>tcommaaccent</string>
       <string>Wgrave</string>
       <string>wgrave</string>
       <string>Wacute</string>
@@ -324,6 +324,7 @@
       <string>wdieresis</string>
       <string>Ygrave</string>
       <string>ygrave</string>
+      <string>iogonek.dotless</string>
     </array>
     <key>public.openTypeCategories</key>
     <dict>
@@ -395,6 +396,8 @@
       <string>base</string>
       <key>Gbreve</key>
       <string>base</string>
+      <key>Gcommaaccent</key>
+      <string>base</string>
       <key>Gdotaccent</key>
       <string>base</string>
       <key>H</key>
@@ -421,11 +424,15 @@
       <string>base</string>
       <key>K</key>
       <string>base</string>
+      <key>Kcommaaccent</key>
+      <string>base</string>
       <key>L</key>
       <string>base</string>
       <key>Lacute</key>
       <string>base</string>
       <key>Lcaron</key>
+      <string>base</string>
+      <key>Lcommaaccent</key>
       <string>base</string>
       <key>Lslash</key>
       <string>base</string>
@@ -436,6 +443,8 @@
       <key>Nacute</key>
       <string>base</string>
       <key>Ncaron</key>
+      <string>base</string>
+      <key>Ncommaaccent</key>
       <string>base</string>
       <key>Ntilde</key>
       <string>base</string>
@@ -475,9 +484,13 @@
       <string>base</string>
       <key>Scedilla</key>
       <string>base</string>
+      <key>Scommaaccent</key>
+      <string>base</string>
       <key>T</key>
       <string>base</string>
       <key>Tcaron</key>
+      <string>base</string>
+      <key>Tcommaaccent</key>
       <string>base</string>
       <key>Thorn</key>
       <string>base</string>
@@ -607,6 +620,10 @@
       <string>base</string>
       <key>comma</key>
       <string>base</string>
+      <key>commaaccentcomb</key>
+      <string>mark</string>
+      <key>commaturnedabovecomb</key>
+      <string>mark</string>
       <key>copyright</key>
       <string>base</string>
       <key>d</key>
@@ -626,6 +643,8 @@
       <key>dotaccent</key>
       <string>base</string>
       <key>dotlessi</key>
+      <string>base</string>
+      <key>dotlessj</key>
       <string>base</string>
       <key>e</key>
       <string>base</string>
@@ -671,6 +690,8 @@
       <string>base</string>
       <key>gbreve</key>
       <string>base</string>
+      <key>gcommaaccent</key>
+      <string>base</string>
       <key>gdotaccent</key>
       <string>base</string>
       <key>germandbls</key>
@@ -711,15 +732,21 @@
       <string>base</string>
       <key>iogonek</key>
       <string>base</string>
+      <key>iogonek.dotless</key>
+      <string>base</string>
       <key>j</key>
       <string>base</string>
       <key>k</key>
+      <string>base</string>
+      <key>kcommaaccent</key>
       <string>base</string>
       <key>l</key>
       <string>base</string>
       <key>lacute</key>
       <string>base</string>
       <key>lcaron</key>
+      <string>base</string>
+      <key>lcommaaccent</key>
       <string>base</string>
       <key>less</key>
       <string>base</string>
@@ -739,6 +766,8 @@
       <string>base</string>
       <key>ncaron</key>
       <string>base</string>
+      <key>ncommaaccent</key>
+      <string>base</string>
       <key>nine</key>
       <string>base</string>
       <key>ntilde</key>
@@ -757,6 +786,8 @@
       <string>base</string>
       <key>ogonek</key>
       <string>base</string>
+      <key>ogonekcomb</key>
+      <string>mark</string>
       <key>ograve</key>
       <string>base</string>
       <key>ohungarumlaut</key>
@@ -827,6 +858,8 @@
       <string>base</string>
       <key>scedilla</key>
       <string>base</string>
+      <key>scommaaccent</key>
+      <string>base</string>
       <key>section</key>
       <string>base</string>
       <key>semicolon</key>
@@ -844,6 +877,8 @@
       <key>t</key>
       <string>base</string>
       <key>tcaron</key>
+      <string>base</string>
+      <key>tcommaaccent</key>
       <string>base</string>
       <key>thorn</key>
       <string>base</string>
@@ -873,32 +908,6 @@
       <string>base</string>
       <key>underscore</key>
       <string>base</string>
-      <key>uni0122</key>
-      <string>base</string>
-      <key>uni0123</key>
-      <string>base</string>
-      <key>uni0136</key>
-      <string>base</string>
-      <key>uni0137</key>
-      <string>base</string>
-      <key>uni013B</key>
-      <string>base</string>
-      <key>uni013C</key>
-      <string>base</string>
-      <key>uni0145</key>
-      <string>base</string>
-      <key>uni0146</key>
-      <string>base</string>
-      <key>uni0218</key>
-      <string>base</string>
-      <key>uni0219</key>
-      <string>base</string>
-      <key>uni021A</key>
-      <string>base</string>
-      <key>uni021B</key>
-      <string>base</string>
-      <key>uni0237</key>
-      <string>base</string>
       <key>uni0302</key>
       <string>mark</string>
       <key>uni0304</key>
@@ -915,13 +924,7 @@
       <string>mark</string>
       <key>uni030C</key>
       <string>mark</string>
-      <key>uni0312</key>
-      <string>mark</string>
-      <key>uni0326</key>
-      <string>mark</string>
       <key>uni0327</key>
-      <string>mark</string>
-      <key>uni0328</key>
       <string>mark</string>
       <key>uni1E9E</key>
       <string>base</string>

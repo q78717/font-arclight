@@ -45,7 +45,7 @@
       <string>G</string>
       <string>Gbreve</string>
       <string>Gdotaccent</string>
-      <string>uni0122</string>
+      <string>Gcommaaccent</string>
     </array>
     <key>public.kern1.I</key>
     <array>
@@ -61,20 +61,20 @@
     <key>public.kern1.K</key>
     <array>
       <string>K</string>
-      <string>uni0136</string>
+      <string>Kcommaaccent</string>
     </array>
     <key>public.kern1.L</key>
     <array>
       <string>L</string>
       <string>Lacute</string>
-      <string>uni013B</string>
+      <string>Lcommaaccent</string>
     </array>
     <key>public.kern1.N</key>
     <array>
       <string>N</string>
       <string>Ntilde</string>
       <string>Nacute</string>
-      <string>uni0145</string>
+      <string>Ncommaaccent</string>
       <string>Ncaron</string>
     </array>
     <key>public.kern1.O</key>
@@ -99,13 +99,13 @@
       <string>Sacute</string>
       <string>Scedilla</string>
       <string>Scaron</string>
-      <string>uni0218</string>
+      <string>Scommaaccent</string>
     </array>
     <key>public.kern1.T</key>
     <array>
       <string>T</string>
       <string>Tcaron</string>
-      <string>uni021A</string>
+      <string>Tcommaaccent</string>
     </array>
     <key>public.kern1.U</key>
     <array>
@@ -171,6 +171,7 @@
       <string>icircumflex</string>
       <string>idieresis</string>
       <string>imacron</string>
+      <string>iogonek.dotless</string>
     </array>
     <key>public.kern1.e</key>
     <array>
@@ -189,7 +190,7 @@
       <string>g</string>
       <string>gbreve</string>
       <string>gdotaccent</string>
-      <string>uni0123</string>
+      <string>gcommaaccent</string>
     </array>
     <key>public.kern1.i</key>
     <array>
@@ -199,20 +200,20 @@
     <key>public.kern1.k</key>
     <array>
       <string>k</string>
-      <string>uni0137</string>
+      <string>kcommaaccent</string>
     </array>
     <key>public.kern1.l</key>
     <array>
       <string>l</string>
       <string>lacute</string>
-      <string>uni013C</string>
+      <string>lcommaaccent</string>
     </array>
     <key>public.kern1.n</key>
     <array>
       <string>n</string>
       <string>ntilde</string>
       <string>nacute</string>
-      <string>uni0146</string>
+      <string>ncommaaccent</string>
       <string>ncaron</string>
     </array>
     <key>public.kern1.o</key>
@@ -237,12 +238,12 @@
       <string>sacute</string>
       <string>scedilla</string>
       <string>scaron</string>
-      <string>uni0219</string>
+      <string>scommaaccent</string>
     </array>
     <key>public.kern1.t</key>
     <array>
       <string>t</string>
-      <string>uni021B</string>
+      <string>tcommaaccent</string>
     </array>
     <key>public.kern1.u</key>
     <array>
@@ -322,7 +323,7 @@
       <string>G</string>
       <string>Gbreve</string>
       <string>Gdotaccent</string>
-      <string>uni0122</string>
+      <string>Gcommaaccent</string>
     </array>
     <key>public.kern2.I</key>
     <array>
@@ -338,20 +339,20 @@
     <key>public.kern2.K</key>
     <array>
       <string>K</string>
-      <string>uni0136</string>
+      <string>Kcommaaccent</string>
     </array>
     <key>public.kern2.L</key>
     <array>
       <string>L</string>
       <string>Lacute</string>
-      <string>uni013B</string>
+      <string>Lcommaaccent</string>
     </array>
     <key>public.kern2.N</key>
     <array>
       <string>N</string>
       <string>Ntilde</string>
       <string>Nacute</string>
-      <string>uni0145</string>
+      <string>Ncommaaccent</string>
       <string>Ncaron</string>
     </array>
     <key>public.kern2.O</key>
@@ -376,13 +377,13 @@
       <string>Sacute</string>
       <string>Scedilla</string>
       <string>Scaron</string>
-      <string>uni0218</string>
+      <string>Scommaaccent</string>
     </array>
     <key>public.kern2.T</key>
     <array>
       <string>T</string>
       <string>Tcaron</string>
-      <string>uni021A</string>
+      <string>Tcommaaccent</string>
     </array>
     <key>public.kern2.U</key>
     <array>
@@ -448,6 +449,7 @@
       <string>icircumflex</string>
       <string>idieresis</string>
       <string>imacron</string>
+      <string>iogonek.dotless</string>
     </array>
     <key>public.kern2.e</key>
     <array>
@@ -466,7 +468,7 @@
       <string>g</string>
       <string>gbreve</string>
       <string>gdotaccent</string>
-      <string>uni0123</string>
+      <string>gcommaaccent</string>
     </array>
     <key>public.kern2.i</key>
     <array>
@@ -476,20 +478,20 @@
     <key>public.kern2.k</key>
     <array>
       <string>k</string>
-      <string>uni0137</string>
+      <string>kcommaaccent</string>
     </array>
     <key>public.kern2.l</key>
     <array>
       <string>l</string>
       <string>lacute</string>
-      <string>uni013C</string>
+      <string>lcommaaccent</string>
     </array>
     <key>public.kern2.n</key>
     <array>
       <string>n</string>
       <string>ntilde</string>
       <string>nacute</string>
-      <string>uni0146</string>
+      <string>ncommaaccent</string>
       <string>ncaron</string>
     </array>
     <key>public.kern2.o</key>
@@ -514,12 +516,12 @@
       <string>sacute</string>
       <string>scedilla</string>
       <string>scaron</string>
-      <string>uni0219</string>
+      <string>scommaaccent</string>
     </array>
     <key>public.kern2.t</key>
     <array>
       <string>t</string>
-      <string>uni021B</string>
+      <string>tcommaaccent</string>
     </array>
     <key>public.kern2.u</key>
     <array>
