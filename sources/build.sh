@@ -11,7 +11,7 @@ for v in "${FONT_VENV:-}" "$PWD/../.venv-fonts" "$PWD/venv"; do
 done
 python3 sources/build_arclight.py --ufo sources/ufo
 (cd sources && gftools builder config.yaml)
-python3 sources/tools/add_stat.py fonts/ttf fonts/webfonts
+font-tools add-stat fonts/ttf fonts/webfonts
 python3 sources/build_specimen.py --fonts fonts/webfonts --out documentation/specimen/index.html
 # Short segments: the 45-degree pieces of the small round caps and joins are under FontBakery's
 # 0.6% rule (a WARN there). Jaggy: the cusp where the arc of @ meets its stem is drawn that way.

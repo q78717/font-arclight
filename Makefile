@@ -2,13 +2,18 @@
 # by sources/build_arclight.py, so `make build` runs sources/build.sh, which writes the
 # Light, Regular and Bold UFOs and then runs gftools builder on sources/config.yaml.
 #
-# build, test, qa, proof, images and update are shared by every font family repo: they
-# come from font-tools (https://github.com/q78717/font-tools), whose `font-tools makefile`
-# writes them to .font-tools.mk from the version pinned in requirements.txt.
+# build, test, qa, proof, images, update and sync-check are shared by every font family
+# repo: they come from font-tools (https://github.com/q78717/font-tools), whose
+# `font-tools makefile` writes them to .font-tools.mk from the version pinned in
+# requirements.txt. This file is written by `font-tools sync`: edit only the family
+# settings block below, and run `font-tools sync` after bumping font-tools.
+
+# --- family settings (kept by font-tools sync) ---
 FAMILY = Arclight
 SOURCES = sources/build_arclight.py sources/build_specimen.py sources/specimen_template.html $(wildcard sources/config*.yaml)
 GF_FONTS = fonts/ttf/Arclight-Light.ttf fonts/ttf/Arclight-Regular.ttf fonts/ttf/Arclight-Bold.ttf
-UNIVERSAL_FONTS = 
+UNIVERSAL_FONTS =
+# --- end family settings ---
 
 # One build venv shared by all the font repos: ../.venv-fonts when it exists, else
 # ./venv (what CI uses). Same for the FontBakery venv: ../.venv-fonts-qa or ./venv-test.
@@ -27,6 +32,7 @@ help:
 	@echo "  make qa:     Tests the fonts with FontBakery (googlefonts + universal)"
 	@echo "  make proof:  Creates HTML proof documents in the out/proof/ directory"
 	@echo "  make images: Creates PNG specimen images in the documentation/ directory"
+	@echo "  make sync-check: Checks the repo boilerplate matches font-tools"
 	@echo
 	@echo "  venv: $(FONT_VENV)"
 	@echo

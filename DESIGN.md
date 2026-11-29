@@ -41,7 +41,7 @@ font-arclight/
     ├── build_specimen.py         # Specimen compiler
     ├── config.yaml               # gftools builder configuration
     ├── specimen_template.html
-    ├── tools/                    # STAT builder, README image renderer
+    ├── tools/                    # README image renderer (the STAT step is `font-tools add-stat`)
     └── ufo/                      # Generated UFO sources
 ```
 
