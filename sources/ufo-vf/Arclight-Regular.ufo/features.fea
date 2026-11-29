@@ -1,0 +1,11 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@TOP_MARKS = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C commaturnedabovecomb];
+@BOTTOM_MARKS = [commaaccentcomb uni0327 ogonekcomb];
+lookup DOTLESS { sub i by dotlessi; sub j by dotlessj; sub iogonek by iogonek.dotless; } DOTLESS;
+feature ccmp {
+  sub [i j iogonek]' lookup DOTLESS @TOP_MARKS;
+  sub [i j iogonek]' lookup DOTLESS @BOTTOM_MARKS @TOP_MARKS;
+  sub [i j iogonek]' lookup DOTLESS @BOTTOM_MARKS @BOTTOM_MARKS @TOP_MARKS;
+} ccmp;

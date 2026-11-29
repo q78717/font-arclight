@@ -10,7 +10,14 @@ simplify() removes the self-overlap and conics become quadratics. The UFOs keep
 PostScript contour direction; gftools builder (ufo2ft) reverses it for TrueType,
 compiles, hints and writes fonts/ttf and fonts/webfonts.
 
-Usage: python3 sources/build_arclight.py --ufo sources/ufo
+The variable font (wght 300-700) needs masters whose outlines interpolate, which
+the overlap-removed outlines above do not (each weight is cleaned up differently).
+`--vf-ufo` also writes such masters: the same glyphs, advances, anchors, components
+and kerning, with outlines from sources/arc_stroker.py, which strokes every weight
+with the same points (overlaps kept, as variable fonts allow) - plus
+sources/Arclight.designspace.
+
+Usage: python3 sources/build_arclight.py --ufo sources/ufo --vf-ufo sources/ufo-vf
 """
 import argparse
 import math
@@ -33,6 +40,9 @@ from font_tools.accents import LATIN_CORE_COMPOSITES, ccmp_fea as accent_ccmp_fe
 from font_tools.outline import flatten
 from font_tools.kern import group_kerning, kern_pairs, profile as kern_profile
 from ufoLib2.objects import Anchor, Component
+from fontTools.designspaceLib import AxisDescriptor, DesignSpaceDocument, InstanceDescriptor, SourceDescriptor
+
+from arc_stroker import stroke_compatible
 import unicodedata
 
 FAMILY = "Arclight"
@@ -513,15 +523,22 @@ def ink_x(contours):
     return min(xs), max(xs)
 
 
+def vf_outline(d, stroke_w):
+    """Interpolation-compatible outline of one skeleton, rounded and zone-snapped."""
+    return [(_snap(st), [(op, [_snap(q) for q in pts]) for op, pts in segs])
+            for st, segs in stroke_compatible(d, stroke_w, SCALE, BASELINE)]
+
+
 def build_weight(stroke_w):
     """Every glyph of one weight. Returns a dict:
     glyphs      name -> (contours, advance); composites carry their resolved outline,
                 which kerning and the vertical metrics measure
     components  name -> [(base glyph, dx, dy)] for glyphs written as components
     anchors     name -> [(anchor, x, y)]: top/bottom/ogonek on letters, _top etc. on marks
-    unicodes, order, kern (glyphs kerned from their own outline), groups (base -> members)"""
+    unicodes, order, kern (glyphs kerned from their own outline), groups (base -> members)
+    vf          name -> contours of the variable-font master for drawn glyphs and marks"""
     W = {"glyphs": {}, "components": {}, "anchors": {}, "unicodes": {}, "order": [],
-         "kern": [], "groups": {}}
+         "kern": [], "groups": {}, "vf": {}}
     glyphs, comps, anchors = W["glyphs"], W["components"], W["anchors"]
 
     def add(name, ch, contours, adv):
@@ -538,6 +555,7 @@ def build_weight(stroke_w):
         name = glyph_name(ch)
         if d:
             contours, adv, shifts[name] = build_glyph(d, stroke_w, f"{name} {stroke_w}")
+            W["vf"][name] = shift(vf_outline(d, stroke_w), shifts[name])
             W["kern"].append(name)
         else:
             contours, adv = [], SPACE
@@ -550,8 +568,10 @@ def build_weight(stroke_w):
     for m, (d, kind) in MARKS.items():
         name = glyph_name(m)
         contours = safe_clean(stroke(d, stroke_w), f"{name} {stroke_w}")
+        W["vf"][name] = vf_outline(d, stroke_w)
         if kind == "top":
             contours = offset(contours, 0, lc_top - mark_y)
+            W["vf"][name] = offset(W["vf"][name], 0, lc_top - mark_y)
         add(name, m, contours, 0)
         anchors[name] = [("_" + kind, 0, lc_top if kind == "top" else 0)]
     for ch, m in SPACING.items():
@@ -613,7 +633,7 @@ def draw_notdef(pen):
         pen.closePath()
 
 
-def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
+def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir, variable=False):
     asc, desc = metrics
     ufo = ufoLib2.Font()
     info = ufo.info
@@ -639,7 +659,7 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
             for base, dx, dy in W["components"][name]:
                 g.components.append(Component(base, Transform(1, 0, 0, 1, dx, dy)))
         else:
-            draw_contours(g.getPen(), contours)
+            draw_contours(g.getPen(), W["vf"].get(name, contours) if variable else contours)
         for an, x, y in W["anchors"].get(name, []):
             g.anchors.append(Anchor(x, y, an))
     ufo.lib["public.glyphOrder"] = order
@@ -661,12 +681,51 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     return path
 
 
+# Named instances of the variable font (fvar): every Google Fonts weight in 300-700.
+VF_INSTANCES = [("Light", 300), ("Regular", 400), ("Medium", 500), ("SemiBold", 600), ("Bold", 700)]
+
+
+def check_compatible(weights):
+    """Every variable master must have the same contours, segment types and components per glyph."""
+    def sig(W, name):
+        if name in W["components"]:
+            return ("components", tuple(b for b, _, _ in W["components"][name]))
+        return tuple(tuple(op for op, _ in segs) for _, segs in W["vf"].get(name, W["glyphs"][name][0]))
+    bad = [n for n in next(iter(weights.values()))["order"]
+           if len({sig(W, n) for W in weights.values()}) > 1]
+    if bad:
+        raise SystemExit(f"variable masters are not compatible: {', '.join(bad)}")
+
+
+def write_designspace(vf_dir):
+    """sources/Arclight.designspace next to the variable masters: wght 300-700, default Regular."""
+    doc = DesignSpaceDocument()
+    weights = [wc for _, _, wc in WEIGHTS]
+    doc.addAxis(AxisDescriptor(tag="wght", name="Weight", minimum=min(weights), default=400, maximum=max(weights)))
+    rel = os.path.relpath(vf_dir, os.path.dirname(vf_dir))
+    for style, _, wc in WEIGHTS:
+        doc.addSource(SourceDescriptor(filename=f"{rel}/{FAMILY}-{style}.ufo", familyName=FAMILY,
+                                       styleName=style, location={"Weight": wc}))
+    for style, wc in VF_INSTANCES:
+        doc.addInstance(InstanceDescriptor(familyName=FAMILY, styleName=style, location={"Weight": wc}))
+    path = os.path.join(os.path.dirname(vf_dir), f"{FAMILY}.designspace")
+    doc.write(path)
+    print(f"{path}: wght {min(weights)}-{max(weights)}, {len(VF_INSTANCES)} instances")
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--ufo", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ufo"))
+    ap.add_argument("--vf-ufo", help="also write the variable-font masters (and the designspace beside them)")
     a = ap.parse_args()
     os.makedirs(a.ufo, exist_ok=True)
     weights = {style: build_weight(w) for style, w, _ in WEIGHTS}
     metrics = vertical_metrics(weights)
     for style, w, wc in WEIGHTS:
         write_ufo(style, w, wc, weights[style], metrics, a.ufo)
+    if a.vf_ufo:
+        check_compatible(weights)
+        os.makedirs(a.vf_ufo, exist_ok=True)
+        for style, w, wc in WEIGHTS:
+            write_ufo(style, w, wc, weights[style], metrics, a.vf_ufo, variable=True)
+        write_designspace(a.vf_ufo)

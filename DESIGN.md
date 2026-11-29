@@ -17,6 +17,12 @@ Arclight is a contemporary geometric monoline typeface family designed with pure
 - **Placement**: Spacing is measured on the fine outline. The control box starts 46 units from the origin and the advance is the ink width plus 2 × 46. That is where the original FontBuilder build rendered every glyph, because it wrote `hmtx` lsb = 46 regardless of the outline's `xMin`.
 - **Kerning**: Pairs are kerned per weight from glyph profiles, the same method Vektra uses. Each pair is tightened toward a gap of two sidebearings (92 units), by at most 160 units, and never loosened. That gives about 2,400–2,600 pairs per weight.
 - **Multi-Weight Generation**: Light, Regular and Bold use the same skeletons with stroke widths of 5.0, 7.5 and 12.0 design units.
+- **Variable Font**: `Arclight[wght].ttf`, wght 300–700, default 400, named instances 300/400/500/600/700. The static outlines cannot be interpolated: overlap removal and cleanup give each weight different points (only 158 of 321 glyphs matched). The variable masters (`sources/ufo-vf/`) come from `sources/arc_stroker.py` instead, which builds every weight from the same points:
+  - Each skeleton is split into pieces chosen from the skeleton alone (at most 15° of turn and 80 units long), and at its corners into separate strokes.
+  - Each piece is offset by half the stroke width to both sides; a curved piece becomes one quadratic whose control point is where the offset tangents cross. Every open stroke gets round caps of four 45° quadratics, so where two strokes meet at a corner their caps overlap into a round join. Closed loops (o, 0) are two rings.
+  - Every point is a straight-line function of the stroke width, so the in-between weights are exact strokes, not approximations.
+  - Overlaps are kept, as variable fonts allow. `vf_overlap_flags.py` sets OVERLAP_SIMPLE / OVERLAP_COMPOUND on the 253 glyphs that really overlap (merging changes their area or contour count). Static instances made from the variable font with overlaps removed (Google Fonts does this) work at every weight tested (300, 400, 550, 700).
+  - Advances, anchors, components, kerning and vertical metrics are the static fonts' own, so the 300/400/700 instances match the statics: identical advances, and the outlines differ by under 0.5% of a glyph's area (round-off at the caps). The build stops if the masters stop being compatible.
 
 ## 4. Repository Layout (Google Fonts Template)
 ```text
@@ -65,6 +71,7 @@ font-arclight/
 ## 8. QA Status
 - `font-tools check-font` passes and fails the build on regressions. It skips two findings that are part of the design:
   - **Short segments**: the 45° pieces of the small round caps and joins are under FontBakery's 0.6% rule (a WARN there).
-  - **Jaggy join**: the cusp where the arc of `@` meets its stem.
-- FontBakery 1.1.0 (`googlefonts` profile): 0 ERROR and 0 FAIL in all three weights.
+  - **Jaggy join**: the cusp where the arc of `@` meets its stem; in the variable font also where two overlapping strokes meet inside the ink (`Y k \`).
+- FontBakery 1.1.0 (`googlefonts` profile): 0 ERROR and 0 FAIL in all three weights and in the variable font. fontspector (`make test`, the variable font with the googlefonts profile, the statics with universal): 0 FAIL. `font-tools gf-check` (METADATA.pb with the variable font): 0 FAIL apart from `googlefonts/tofu` bad-sample-text, a gflanguages sample-text data issue.
+- The variable font's own WARNs: `overlapping-path-segments` (where two strokes meet at a corner their round caps can coincide; harmless, and overlap removal handles it) and `missing-avar` (the stroke width is meant to grow linearly with weight).
 - The WARNs are: `ď ľ ť Ľ` drawn as outlines rather than with a vertical-caron component (`alt_caron`), no U+25CC dotted circle, language shaping warnings for languages outside Latin Core, contour count, the widths of the math signs, no article, codepoints outside the subsets, the unregistered vendor ID `ARCL`, and short/jaggy segments.

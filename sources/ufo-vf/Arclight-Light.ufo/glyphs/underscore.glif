@@ -1,0 +1,27 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="underscore" format="2">
+  <advance width="662"/>
+  <unicode hex="005F"/>
+  <outline>
+    <contour>
+      <point x="62" y="-118" type="qcurve" smooth="yes"/>
+      <point x="600" y="-118" type="line" smooth="yes"/>
+      <point x="606" y="-118"/>
+      <point x="611" y="-114" type="qcurve"/>
+      <point x="616" y="-109"/>
+      <point x="616" y="-102" type="qcurve" smooth="yes"/>
+      <point x="616" y="-96"/>
+      <point x="611" y="-91" type="qcurve" smooth="yes"/>
+      <point x="606" y="-86"/>
+      <point x="600" y="-86" type="qcurve" smooth="yes"/>
+      <point x="62" y="-86" type="line" smooth="yes"/>
+      <point x="56" y="-86"/>
+      <point x="51" y="-91" type="qcurve" smooth="yes"/>
+      <point x="46" y="-96"/>
+      <point x="46" y="-102" type="qcurve" smooth="yes"/>
+      <point x="46" y="-109"/>
+      <point x="51" y="-114" type="qcurve"/>
+      <point x="56" y="-118"/>
+    </contour>
+  </outline>
+</glyph>

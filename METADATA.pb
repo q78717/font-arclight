@@ -6,33 +6,20 @@ date_added: "2026-11-28"
 fonts {
   name: "Arclight"
   style: "normal"
-  weight: 300
-  filename: "Arclight-Light.ttf"
-  post_script_name: "Arclight-Light"
-  full_name: "Arclight Light"
-  copyright: "Copyright 2026 The Arclight Project Authors (https://github.com/q78717/font-arclight)"
-}
-fonts {
-  name: "Arclight"
-  style: "normal"
   weight: 400
-  filename: "Arclight-Regular.ttf"
+  filename: "Arclight[wght].ttf"
   post_script_name: "Arclight-Regular"
   full_name: "Arclight Regular"
-  copyright: "Copyright 2026 The Arclight Project Authors (https://github.com/q78717/font-arclight)"
-}
-fonts {
-  name: "Arclight"
-  style: "normal"
-  weight: 700
-  filename: "Arclight-Bold.ttf"
-  post_script_name: "Arclight-Bold"
-  full_name: "Arclight Bold"
   copyright: "Copyright 2026 The Arclight Project Authors (https://github.com/q78717/font-arclight)"
 }
 subsets: "latin"
 subsets: "latin-ext"
 subsets: "menu"
+axes {
+  tag: "wght"
+  min_value: 300.0
+  max_value: 700.0
+}
 source {
   repository_url: "https://github.com/q78717/font-arclight"
   files {
@@ -48,16 +35,8 @@ source {
     dest_file: "article/arclight-article.png"
   }
   files {
-    source_file: "fonts/ttf/Arclight-Light.ttf"
-    dest_file: "Arclight-Light.ttf"
-  }
-  files {
-    source_file: "fonts/ttf/Arclight-Regular.ttf"
-    dest_file: "Arclight-Regular.ttf"
-  }
-  files {
-    source_file: "fonts/ttf/Arclight-Bold.ttf"
-    dest_file: "Arclight-Bold.ttf"
+    source_file: "fonts/variable/Arclight[wght].ttf"
+    dest_file: "Arclight[wght].ttf"
   }
   branch: "main"
 }

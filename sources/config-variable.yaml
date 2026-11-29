@@ -1,0 +1,18 @@
+# Variable font: Arclight[wght].ttf (300-700) from the masters in sources/ufo-vf.
+# Those masters keep their overlaps (each stroke is its own contour), which variable
+# fonts allow; overlap removal would break interpolation, so it stays off.
+sources:
+  - Arclight.designspace
+familyName: "Arclight"
+buildVariable: true
+buildStatic: false
+buildTTF: true
+buildOTF: false
+buildWebfont: true
+outputDir: "../fonts"
+vfDir: "../fonts/variable"
+woffDir: "../fonts/variable"
+cleanUp: true
+removeOutlineOverlaps: false
+axisOrder:
+  - wght

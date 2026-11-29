@@ -10,9 +10,9 @@
 
 # --- family settings (kept by font-tools sync) ---
 FAMILY = Arclight
-SOURCES = sources/build_arclight.py sources/build_specimen.py sources/specimen_template.html $(wildcard sources/config*.yaml)
-GF_FONTS = fonts/ttf/Arclight-Light.ttf fonts/ttf/Arclight-Regular.ttf fonts/ttf/Arclight-Bold.ttf
-UNIVERSAL_FONTS =
+SOURCES = sources/build_arclight.py sources/arc_stroker.py sources/vf_overlap_flags.py sources/build_specimen.py sources/specimen_template.html $(wildcard sources/config*.yaml)
+GF_FONTS = fonts/variable/Arclight[wght].ttf
+UNIVERSAL_FONTS = fonts/ttf/Arclight-Light.ttf fonts/ttf/Arclight-Regular.ttf fonts/ttf/Arclight-Bold.ttf
 # --- end family settings ---
 
 # One build venv shared by all the font repos: ../.venv-fonts when it exists, else
