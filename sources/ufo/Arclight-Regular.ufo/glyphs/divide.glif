@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="divide" format="2">
+  <advance width="524"/>
+  <unicode hex="00F7"/>
+  <outline>
+    <contour>
+      <point x="478" y="333" type="qcurve" smooth="yes"/>
+      <point x="478" y="357"/>
+      <point x="454" y="357" type="qcurve" smooth="yes"/>
+      <point x="70" y="357" type="line" smooth="yes"/>
+      <point x="46" y="357"/>
+      <point x="46" y="333" type="qcurve" smooth="yes"/>
+      <point x="46" y="309"/>
+      <point x="70" y="309" type="qcurve" smooth="yes"/>
+      <point x="454" y="309" type="line" smooth="yes"/>
+      <point x="478" y="309"/>
+    </contour>
+    <contour>
+      <point x="200" y="473"/>
+      <point x="236" y="437"/>
+      <point x="288" y="437"/>
+      <point x="324" y="473"/>
+      <point x="324" y="525"/>
+      <point x="288" y="562"/>
+      <point x="236" y="562"/>
+      <point x="200" y="525"/>
+    </contour>
+    <contour>
+      <point x="200" y="141"/>
+      <point x="236" y="104"/>
+      <point x="288" y="104"/>
+      <point x="324" y="141"/>
+      <point x="324" y="192"/>
+      <point x="288" y="229"/>
+      <point x="236" y="229"/>
+      <point x="200" y="192"/>
+    </contour>
+    <contour>
+      <point x="256" y="181"/>
+      <point x="268" y="181"/>
+      <point x="276" y="172"/>
+      <point x="276" y="160"/>
+      <point x="268" y="152"/>
+      <point x="256" y="152"/>
+      <point x="248" y="160"/>
+      <point x="248" y="172"/>
+    </contour>
+    <contour>
+      <point x="256" y="514"/>
+      <point x="268" y="514"/>
+      <point x="276" y="505"/>
+      <point x="276" y="493"/>
+      <point x="268" y="485"/>
+      <point x="256" y="485"/>
+      <point x="248" y="493"/>
+      <point x="248" y="505"/>
+    </contour>
+  </outline>
+</glyph>

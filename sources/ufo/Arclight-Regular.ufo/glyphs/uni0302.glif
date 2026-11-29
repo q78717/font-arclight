@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="uni0302" format="2">
+  <unicode hex="0302"/>
+  <anchor x="0" y="474" name="_top"/>
+  <outline>
+    <contour>
+      <point x="0" y="515" type="line"/>
+      <point x="46" y="464" type="line" smooth="yes"/>
+      <point x="62" y="446"/>
+      <point x="80" y="463" type="qcurve" smooth="yes"/>
+      <point x="98" y="479"/>
+      <point x="82" y="497" type="qcurve" smooth="yes"/>
+      <point x="18" y="567" type="line"/>
+      <point x="-2" y="585"/>
+      <point x="-18" y="567" type="qcurve" smooth="yes"/>
+      <point x="-82" y="497" type="line" smooth="yes"/>
+      <point x="-98" y="479"/>
+      <point x="-80" y="463" type="qcurve" smooth="yes"/>
+      <point x="-62" y="446"/>
+      <point x="-46" y="464" type="qcurve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

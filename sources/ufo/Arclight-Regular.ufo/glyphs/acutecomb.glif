@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="acutecomb" format="2">
+  <unicode hex="0301"/>
+  <anchor x="0" y="474" name="_top"/>
+  <outline>
+    <contour>
+      <point x="50" y="542" type="line" smooth="yes"/>
+      <point x="66" y="560"/>
+      <point x="47" y="576" type="qcurve" smooth="yes"/>
+      <point x="28" y="591"/>
+      <point x="14" y="573" type="qcurve" smooth="yes"/>
+      <point x="-50" y="496" type="line" smooth="yes"/>
+      <point x="-66" y="478"/>
+      <point x="-47" y="462" type="qcurve" smooth="yes"/>
+      <point x="-29" y="447"/>
+      <point x="-14" y="465" type="qcurve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>

@@ -1,0 +1,8 @@
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+@TOP_MARKS = [gravecomb acutecomb uni0302 tildecomb uni0304 uni0306 uni0307 uni0308 uni030A uni030B uni030C uni0312];
+
+feature ccmp {
+    sub [i j]' @TOP_MARKS by [dotlessi uni0237];
+} ccmp;

@@ -48,19 +48,23 @@ font-arclight/
 ## 5. Metrics
 - 1000 UPM; cap height 704, x-height 384, descender −256, measured from the SVG grid (y down: cap 20, x-height 70, baseline 130, descender 170; scale 6.4).
 - Sidebearings 46; word space 300.
-- Vertical metrics clear every glyph in all three weights and give a 1.2 em line: hhea = typo = 840 / −360 / 0, win 840 / 360, `USE_TYPO_METRICS` set. The original build had 1.06 em, and win metrics that clipped the descenders of `g j p q y`.
+- Vertical metrics clear every glyph in all three weights (the accents on capitals are the tallest ink) and give at least a 1.2 em line: hhea = typo = 940 / −300 / 0, win 940 / 300, `USE_TYPO_METRICS` set. The original build had 1.06 em, and win metrics that clipped the descenders of `g j p q y`.
 - U+00A0 (no-break space) maps to `space`.
 
-## 6. Build & QA Verification
+## 6. Glyph Set
+- **Coverage**: Google Fonts Latin Core (ASCII, Latin-1, Latin Extended-A, plus quotes, guillemets, bullet, ellipsis, €, ™, −).
+- **Marks**: 14 combining marks (`MARKS`) are skeletons centred on x = 0, drawn at the lowercase position (bottom at SVG y 56). Over capitals and the ascender letters `b d f h k l t` they move up `CASE_RAISE` (52 design units). Spacing accents (`´ ¨ ˆ …`) are the combining mark with sidebearings.
+- **Accented letters** are components: the base letter plus the mark, placed by the base's `top`, `bottom` or `ogonek` anchor. Top marks over `i` use `dotlessi`. The cedilla is drawn as a comma below on `G K L N R k l n r` (Latvian), and `ģ` takes a turned comma above. `ď ľ ť Ľ` have the vertical caron drawn into their skeletons.
+- **Features**: `mark` (from the anchors, so base + combining mark sequences position too), `ccmp` (`i j` become dotless before a top mark) and `kern`. Accented letters are in kerning groups with their base, so they share its pairs.
+
+## 7. Build & QA Verification
 - **Build All Artifacts**: `make build` (or `./sources/build.sh`)
 - **Regenerate Documentation Images**: `make images`
 - **Google Fonts QA**: `make test` (fontspector) and `make qa` (FontBakery)
 
-## 7. QA Status
+## 8. QA Status
 - `font-tools check-font` passes and fails the build on regressions. It skips two findings that are part of the design:
   - **Short segments**: the 45° pieces of the small round caps and joins are under FontBakery's 0.6% rule (a WARN there).
   - **Jaggy join**: the cusp where the arc of `@` meets its stem.
-- FontBakery (`googlefonts` profile): 0 ERROR and 2 FAILs, both about glyph coverage:
-  - `glyph_coverage`: missing `^ ` { } | ~ ¡ ¢ £ ¥`.
-  - `shape_languages`: no Google Fonts glyph set is 80% covered, because there are no accented letters.
-- The remaining WARNs are uppercase not centred in the em box, contour count, the widths of the two math signs, no article, codepoints outside the subsets, the unregistered vendor ID `ARCL`, and short segments in Regular and Bold.
+- FontBakery 1.1.0 (`googlefonts` profile): 0 ERROR and 0 FAIL in all three weights.
+- The WARNs are: `ď ľ ť Ľ` drawn as outlines rather than with a vertical-caron component (`alt_caron`), no U+25CC dotted circle, `i` + below mark + above mark keeps the dot (`soft_dotted`), language shaping warnings for languages outside Latin Core, contour count, the widths of the math signs, no article, codepoints outside the subsets, the unregistered vendor ID `ARCL`, and short/jaggy segments.

@@ -24,7 +24,11 @@ from fontTools.pens.areaPen import AreaPen
 from fontTools.pens.basePen import BasePen
 from fontTools.pens.recordingPen import RecordingPen
 from fontTools.pens.transformPen import TransformPen
+from fontTools.agl import UV2AGL
+from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import parse_path
+from ufoLib2.objects import Anchor, Component
+import unicodedata
 
 FAMILY = "Arclight"
 VERSION = "1.000"
@@ -129,7 +133,129 @@ G = {
 "<":["M76,32 C40,50 24,68 22,76 C24,86 40,104 76,122",100],
 ">":["M24,32 C60,50 76,68 78,76 C76,86 60,104 24,122",100],
 " ":["",60],
+
+# ---- GF Latin Core: ASCII rest, Latin-1 and Latin Extended-A
+"^":["M24,70 L50,30 L76,70",100],
+"{":["M66,20 Q46,20 46,40 L46,62 Q46,75 32,75 Q46,75 46,88 L46,110 Q46,130 66,130",70],
+"}":["M34,20 Q54,20 54,40 L54,62 Q54,75 68,75 Q54,75 54,88 L54,110 Q54,130 34,130",70],
+"|":["M50,10 L50,150",60],
+"~":["M18,82 C26,66 38,66 50,76 C62,86 74,86 82,70",100],
+"\u00A1":["M44,76 A6,6 0 1 1 56,76 A6,6 0 1 1 44,76 M50,104 L50,170",55],
+"\u00BF":["M82,144 A30,30 0 1 1 50,110 L50,94 M44,66 A6,6 0 1 1 56,66 A6,6 0 1 1 44,66",92],
+"\u00A2":["M68,74 A35,35 0 1 0 68,126 M46,56 L46,144",88],
+"\u00A3":["M78,36 A24,24 0 0 0 32,44 L32,112 Q32,124 18,130 L84,130 M14,80 L64,80",95],
+"\u00A5":["M15,20 C15,60 50,68 50,78 L50,130 M85,20 C85,60 50,68 50,78 M24,92 L76,92 M24,110 L76,110",102],
+"\u00A7":["M66,30 A16,13 0 1 0 50,56 A18,18 0 1 1 50,92 A18,18 0 1 1 50,56 M50,92 A16,13 0 1 1 34,118",100],
+"\u00A9":["M10,75 A45,45 0 1 1 100,75 A45,45 0 1 1 10,75 M70,60 A21,21 0 1 0 70,90",120],
+"\u00AE":["M10,75 A45,45 0 1 1 100,75 A45,45 0 1 1 10,75 M44,50 L44,100 M44,50 A12,12 0 0 1 44,74 M54,74 L68,100",120],
+"\u00AA":["M26.5,35 A16,15 0 1 1 58.5,35 A16,15 0 1 1 26.5,35 M58.5,20 L58.5,50 M24,62 L62,62",85],
+"\u00BA":["M25,35 A17.5,17.5 0 1 1 60,35 A17.5,17.5 0 1 1 25,35 M24,62 L62,62",85],
+"\u00AB":["M46,52 L26,78 L46,104 M72,52 L52,78 L72,104",95],
+"\u00BB":["M26,52 L46,78 L26,104 M52,52 L72,78 L52,104",95],
+"\u2039":["M58,52 L38,78 L58,104",75],
+"\u203A":["M38,52 L58,78 L38,104",75],
+"\u00B0":["M38,36 A12,12 0 1 1 62,36 A12,12 0 1 1 38,36",75],
+"\u00B6":["M62,20 L62,130 M80,20 L80,130 M80,20 L46,20 A22,22 0 0 0 46,64 L62,64",100],
+"\u00B7":["M44,78 A6,6 0 1 1 56,78 A6,6 0 1 1 44,78",55],
+"\u00D7":["M28,56 L72,100 M72,56 L28,100",100],
+"\u00F7":["M20,78 L80,78 M44,52 A6,6 0 1 1 56,52 A6,6 0 1 1 44,52 M44,104 A6,6 0 1 1 56,104 A6,6 0 1 1 44,104",100],
+"\u2212":["M20,78 L80,78",100],
+"\u00C6":["M10,130 L10,60 A40,40 0 0 1 50,20 L118,20 M50,20 L50,130 L118,130 M10,92 L50,92 M50,75 L104,75",128],
+"\u00E6":["M13,100 A32,30 0 1 1 77,100 A32,30 0 1 1 13,100 M77,70 L77,130 M77,100 L140,100 A31.5,31.5 0 1 0 124,127.5",150],
+"\u00D0":["M20,20 L20,130 M20,20 A40,55 0 0 1 20,130 M4,75 L40,75",115],
+"\u00F0":["M10,100 A35,35 0 1 1 80,100 A35,35 0 1 1 10,100 M80,100 Q80,48 36,22 M36,48 L76,28",92],
+"\u0111":["M76,20 L76,130 M76,70 A30,30 0 0 0 76,130 M54,36 L96,36",100],
+"\u00D8":["M10,90 L10,60 A40,40 0 0 1 90,60 L90,90 A40,40 0 0 1 10,90 Z M14,136 L86,14",105],
+"\u00F8":["M10,100 A35,35 0 1 1 80,100 A35,35 0 1 1 10,100 M8,138 L82,62",92],
+"\u00DE":["M10,20 L10,130 M10,42 A30,30 0 0 1 10,102",92],
+"\u00FE":["M10,20 L10,170 M10,70 A30,30 0 0 1 10,130",88],
+"\u00DF":["M10,130 L10,48 A26,28 0 0 1 62,48 C62,62 52,70 40,74 C66,76 82,88 82,104 C82,124 64,132 42,128",92],
+"\u1E9E":["M10,130 L10,52 A32,32 0 0 1 74,52 L46,74 C74,74 90,88 90,104 C90,124 72,132 48,128",100],
+"\u0126":["M10,20 L10,130 M90,20 L90,130 M10,75 L90,75 M0,42 L100,42",115],
+"\u0127":["M10,20 L10,130 M10,100 A35,35 0 0 1 80,100 L80,130 M-4,40 L36,40",92],
+"\u0131":["M45,130 L45,70",60],
+"\u0237":["M50,70 L50,148 Q50,170 24,167",62],
+"\u0141":["M18,20 L18,100 A30,30 0 0 0 48,130 L90,130 M2,84 L40,60",100],
+"\u0142":["M45,20 L45,130 M28,86 L62,64",70],
+"\u0152":["M70,20 L50,20 A40,40 0 0 0 10,60 L10,90 A40,40 0 0 0 50,130 L70,130 M70,20 L70,130 M70,20 L124,20 M70,130 L124,130 M70,75 L110,75",135],
+"\u0153":["M10,100 A35,35 0 1 1 80,100 A35,35 0 1 1 10,100 M80,100 L144,100 A32,32 0 1 0 127.5,128",154],
+"\u010F":["M76,20 L76,130 M76,70 A30,30 0 0 0 76,130 M94,20 L90,40",105],
+"\u013E":["M45,20 L45,130 M63,20 L59,40",75],
+"\u0165":["M45,36 L45,110 Q45,130 72,126 M16,70 L70,70 M62,24 L58,44",84],
+"\u013D":["M10,20 L10,100 A30,30 0 0 0 40,130 L82,130 M30,20 L26,40",95],
+"\u2018":["M44,50 Q44,28 58,20",50],
+"\u2019":["M56,20 Q56,42 42,50",50],
+"\u201A":["M56,120 Q56,142 42,150",55],
+"\u201C":["M34,50 Q34,28 48,20 M60,50 Q60,28 74,20",85],
+"\u201D":["M46,20 Q46,42 32,50 M72,20 Q72,42 58,50",85],
+"\u201E":["M46,120 Q46,142 32,150 M72,120 Q72,142 58,150",85],
+"\u2022":["M48,78 A2,2 0 1 1 52,78 A2,2 0 1 1 48,78 M45,78 A5,5 0 1 1 55,78 A5,5 0 1 1 45,78 M42,78 A8,8 0 1 1 58,78 A8,8 0 1 1 42,78",70],
+"\u2026":["M16,124 A6,6 0 1 1 28,124 A6,6 0 1 1 16,124 M54,124 A6,6 0 1 1 66,124 A6,6 0 1 1 54,124 M92,124 A6,6 0 1 1 104,124 A6,6 0 1 1 92,124",120],
+"\u20AC":["M90,43 A45,45 0 1 0 90,107 M6,64 L62,64 M6,88 L62,88",110],
+"\u2122":["M8,20 L44,20 M26,20 L26,52 M54,52 L54,29 A9,9 0 0 1 72,29 L72,52 M72,29 A9,9 0 0 1 90,29 L90,52",110],
 }
+
+# Combining marks: skeletons centred on x = 0, drawn at the lowercase position
+# (above the x-height, bottom near y 59). Capitals and ascenders use the same mark
+# moved up by CASE_RAISE. kind: where the mark attaches (anchor name).
+MARKS = {
+    "\u0300": ("M5,59 L-5,47", "top"),                                   # grave
+    "\u0301": ("M-5,59 L5,47", "top"),                                   # acute
+    "\u0302": ("M-10,59 L0,48 L10,59", "top"),                           # circumflex
+    "\u0303": ("M-12,56 C-8,48 -4,48 0,52 C4,56 8,56 12,48", "top"),      # tilde
+    "\u0304": ("M-11,54 L11,54", "top"),                                 # macron
+    "\u0306": ("M-10,48 A10,10 0 0 0 10,48", "top"),                     # breve
+    "\u0307": ("M-5,53 A5,5 0 1 1 5,53 A5,5 0 1 1 -5,53", "top"),         # dot above
+    "\u0308": ("M-14,53 A5,5 0 1 1 -4,53 A5,5 0 1 1 -14,53 "
+               "M4,53 A5,5 0 1 1 14,53 A5,5 0 1 1 4,53", "top"),         # dieresis
+    "\u030A": ("M-6,52 A6,6 0 1 1 6,52 A6,6 0 1 1 -6,52", "top"),         # ring
+    "\u030B": ("M-10,59 L-2,47 M3,59 L11,47", "top"),                    # double acute
+    "\u030C": ("M-10,48 L0,59 L10,48", "top"),                           # caron
+    "\u0312": ("M2,47 Q-5,52 -3,60", "top"),                             # turned comma above (g)
+    "\u0326": ("M2,140 Q2,154 -7,160", "bottom"),                        # comma below
+    "\u0327": ("M0,131 L-2,141 Q10,141 10,149 Q10,158 -7,157", "bottom"), # cedilla
+    "\u0328": ("M0,130 Q-9,140 -5,150 Q-1,158 9,154", "ogonek"),          # ogonek
+}
+MARK_Y = 60                          # SVG y of the bottom of the mark skeletons above
+LC_TOP = 56                          # SVG y top marks are moved to (lowercase position)
+CASE_RAISE = round(52 * SCALE)       # font units a mark moves up over capitals and ascenders
+
+# Spacing accents are the combining mark with sidebearings.
+SPACING = {
+    "`": "\u0300", "\u00B4": "\u0301", "\u02C6": "\u0302", "\u02DC": "\u0303",
+    "\u00AF": "\u0304", "\u02D8": "\u0306", "\u02D9": "\u0307", "\u00A8": "\u0308",
+    "\u02DA": "\u030A", "\u02DD": "\u030B", "\u02C7": "\u030C", "\u00B8": "\u0327",
+    "\u02DB": "\u0328",
+}
+
+# Accented letters, built from components (base letter + combining mark). The vertical
+# caron of d l t L is drawn into those glyphs in G instead.
+ACCENTED = ("ÀÁÂÃÄÅÇÈÉÊËÌÍÎÏÑÒÓÔÕÖÙÚÛÜÝàáâãäåçèéêëìíîïñòóôõöùúûüýÿ"
+            "ĀāĂăĄąĆćĊċČčĎĒēĖėĘęĚěĞğĠġĢģĪīĮįİĶķĹĺĻļŃńŅņŇňŐőŔŕŘřŚśŞşŠšŤ"
+            "ŪūŮůŰűŲųŴŵŶŷŸŹźŻżŽžȘșȚțẀẁẂẃẄẅỲỳ")
+COPIES = {"\u0110": "\u00D0"}       # Dcroat is drawn exactly like Eth
+ASCENDERS = set("bdfhklt")            # lowercase letters whose top marks sit at cap height
+COMMA_CEDILLA = set("GKLNRklnr")      # cedilla drawn as a comma below (Latvian, Romanian usage)
+OGONEK_X = {"A": 90, "a": 77, "E": 72, "e": 58, "I": 50, "i": 45, "U": 62, "u": 80}   # SVG x
+
+
+def glyph_name(ch):
+    u = ord(ch)
+    return NAMES.get(ch) or UV2AGL.get(u) or f"uni{u:04X}"
+
+
+def decompose(ch):
+    """Base character and combining mark of a precomposed letter, with this font's
+    substitutions: dotless i under top marks, comma below for the Baltic/Romanian
+    cedilla, a turned comma above for g."""
+    base, mark = unicodedata.normalize("NFD", ch)
+    if mark == "\u0327" and base in COMMA_CEDILLA:
+        mark = "\u0326"
+    if base == "g" and mark in ("\u0326", "\u0327"):
+        mark = "\u0312"
+    if base == "i" and MARKS[mark][1] == "top":
+        base = "\u0131"
+    return base, mark
 
 NAMES = {  # unicode char -> glyph name
     **{c: c for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"},
@@ -361,7 +487,8 @@ def build_glyph(d, stroke_w, name=""):
     if _area(pathops.op(path, ref, pathops.PathOp.XOR)) > 0.005 * _area(ref):
         print(f"  {name}: coarse outline disagrees with the fine one, using the fine one")
         path = ref
-    return shift(safe_clean(path, name), SIDE - ctl_min), round(x_max - x_min + 2 * SIDE)
+    dx = SIDE - ctl_min
+    return shift(safe_clean(path, name), dx), round(x_max - x_min + 2 * SIDE), dx
 
 
 class _Flat(BasePen):
@@ -439,16 +566,92 @@ def auto_kern(glyphs):
     return kerning
 
 
+def offset(contours, dx, dy):
+    mv = lambda p: None if p is None else (p[0] + dx, p[1] + dy)  # noqa: E731
+    return [(mv(s), [(op, [mv(q) for q in pts]) for op, pts in segs]) for s, segs in contours]
+
+
+def ink_x(contours):
+    flat = _Flat()
+    draw_contours(flat, contours)
+    xs = [p[0] for c in flat.contours for p in c]
+    return min(xs), max(xs)
+
+
 def build_weight(stroke_w):
-    glyphs = {}
+    """Every glyph of one weight. Returns a dict:
+    glyphs      name -> (contours, advance); composites carry their resolved outline,
+                which kerning and the vertical metrics measure
+    components  name -> [(base glyph, dx, dy)] for glyphs written as components
+    anchors     name -> [(anchor, x, y)]: top/bottom/ogonek on letters, _top etc. on marks
+    unicodes, order, kern (glyphs kerned from their own outline), groups (base -> members)"""
+    W = {"glyphs": {}, "components": {}, "anchors": {}, "unicodes": {}, "order": [],
+         "kern": [], "groups": {}}
+    glyphs, comps, anchors = W["glyphs"], W["components"], W["anchors"]
+
+    def add(name, ch, contours, adv):
+        glyphs[name] = (contours, adv)
+        W["order"].append(name)
+        W["unicodes"][name] = [ord(ch), 0xA0] if ch == " " else [ord(ch)]
+
+    def composite(name, ch, parts, adv):
+        add(name, ch, [c for base, dx, dy in parts for c in offset(glyphs[base][0], dx, dy)], adv)
+        comps[name] = parts
+
+    shifts = {}
     for ch, (d, _) in G.items():
-        glyphs[NAMES[ch]] = build_glyph(d, stroke_w, f"{NAMES[ch]} {stroke_w}") if d else ([], SPACE)
-    return glyphs
+        name = glyph_name(ch)
+        if d:
+            contours, adv, shifts[name] = build_glyph(d, stroke_w, f"{name} {stroke_w}")
+            W["kern"].append(name)
+        else:
+            contours, adv = [], SPACE
+        add(name, ch, contours, adv)
+    for ch, src in COPIES.items():
+        composite(glyph_name(ch), ch, [(glyph_name(src), 0, 0)], glyphs[glyph_name(src)][1])
+
+    mark_y = round((BASELINE - MARK_Y) * SCALE)
+    lc_top = round((BASELINE - LC_TOP) * SCALE)
+    for m, (d, kind) in MARKS.items():
+        name = glyph_name(m)
+        contours = safe_clean(stroke(d, stroke_w), f"{name} {stroke_w}")
+        if kind == "top":
+            contours = offset(contours, 0, lc_top - mark_y)
+        add(name, m, contours, 0)
+        anchors[name] = [("_" + kind, 0, lc_top if kind == "top" else 0)]
+    for ch, m in SPACING.items():
+        mark = glyph_name(m)
+        x0, x1 = ink_x(glyphs[mark][0])
+        composite(glyph_name(ch), ch, [(mark, round(SIDE - x0), 0)], round(x1 - x0 + 2 * SIDE))
+
+    def letter_anchors(base):
+        name = glyph_name(base)
+        if name not in anchors:
+            x0, x1 = ink_x(glyphs[name][0])
+            cx = round((x0 + x1) / 2)
+            top = lc_top + (CASE_RAISE if base.isupper() or base in ASCENDERS else 0)
+            anchors[name] = [("top", cx, top), ("bottom", cx, 0)]
+            if base in OGONEK_X:
+                anchors[name].append(("ogonek", round(OGONEK_X[base] * SCALE + shifts[name]), 0))
+        return dict((n, (x, y)) for n, x, y in anchors[name])
+
+    for ch in ACCENTED:
+        base, mark = decompose(ch)
+        kind = MARKS[mark][1]
+        bx, by = letter_anchors(base)[kind]
+        mname = glyph_name(mark)
+        mx, my = {n: (x, y) for n, x, y in anchors[mname]}["_" + kind]
+        bname = glyph_name(base)
+        composite(glyph_name(ch), ch, [(bname, 0, 0), (mname, bx - mx, by - my)], glyphs[bname][1])
+        W["groups"].setdefault(bname, [bname]).append(glyph_name(ch))
+    for c in "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz\u0131\u0237":
+        letter_anchors(c)          # so base + combining mark sequences position too
+    return W
 
 
 def vertical_metrics(weights):
     """Clear every glyph in every weight; keep the line height at least MIN_LINE_HEIGHT em."""
-    ys = [p[1] for glyphs in weights.values() for contours, _ in glyphs.values()
+    ys = [p[1] for W in weights.values() for contours, _ in W["glyphs"].values()
           for s, segs in contours for p in _points(s, segs)]
     asc = int(math.ceil(max(ys) / 10.0) * 10)
     desc = int(math.floor(min(ys) / 10.0) * 10)
@@ -457,6 +660,18 @@ def vertical_metrics(weights):
         asc += extra - extra // 2
         desc -= extra // 2
     return asc, desc
+
+
+def features():
+    """languagesystem statements (without them ufo2ft registers mark only under DFLT,
+    so Latin text gets no mark positioning) and ccmp: dotless i/j before top marks.
+    kern and mark come from ufo2ft's feature writers."""
+    top = " ".join(glyph_name(m) for m, (_, kind) in MARKS.items() if kind == "top")
+    return ("languagesystem DFLT dflt;\nlanguagesystem latn dflt;\n\n"
+            f"@TOP_MARKS = [{top}];\n\n"
+            "feature ccmp {\n"
+            f"    sub [i j]' @TOP_MARKS by [{glyph_name(chr(0x131))} {glyph_name(chr(0x237))}];\n"
+            "} ccmp;\n")
 
 
 def draw_notdef(pen):
@@ -470,7 +685,7 @@ def draw_notdef(pen):
         pen.closePath()
 
 
-def write_ufo(style, stroke_w, weight_class, glyphs, metrics, ufo_dir):
+def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     asc, desc = metrics
     ufo = ufoLib2.Font()
     info = ufo.info
@@ -508,21 +723,35 @@ def write_ufo(style, stroke_w, weight_class, glyphs, metrics, ufo_dir):
     info.postscriptIsFixedPitch = False
     info.postscriptFontName = f"{FAMILY}-{style}"
 
-    order = [".notdef"] + [NAMES[c] for c in G]
+    order = [".notdef"] + W["order"]
     g = ufo.newGlyph(".notdef")
     g.width = 600
     draw_notdef(g.getPen())
-    for ch in G:
-        name = NAMES[ch]
-        contours, adv = glyphs[name]
+    marks = {glyph_name(m) for m in MARKS}
+    for name in W["order"]:
+        contours, adv = W["glyphs"][name]
         g = ufo.newGlyph(name)
-        g.unicodes = [ord(ch), 0xA0] if ch == " " else [ord(ch)]
+        g.unicodes = W["unicodes"][name]
         g.width = adv
-        draw_contours(g.getPen(), contours)
+        if name in W["components"]:
+            for base, dx, dy in W["components"][name]:
+                g.components.append(Component(base, Transform(1, 0, 0, 1, dx, dy)))
+        else:
+            draw_contours(g.getPen(), contours)
+        for an, x, y in W["anchors"].get(name, []):
+            g.anchors.append(Anchor(x, y, an))
     ufo.lib["public.glyphOrder"] = order
     ufo.lib["public.openTypeMeta"] = {"dlng": ["Latn"], "slng": ["Latn"]}
-    for pair, v in auto_kern(glyphs).items():
-        ufo.kerning[pair] = v
+    ufo.lib["public.openTypeCategories"] = {n: "mark" if n in marks else "base" for n in W["order"]}
+    ufo.features.text = features()
+    # Accented letters kern like their base letter: one group per base, pairs on the base.
+    kern1 = {b: f"public.kern1.{b}" for b in W["groups"]}
+    kern2 = {b: f"public.kern2.{b}" for b in W["groups"]}
+    for b, members in W["groups"].items():
+        ufo.groups[kern1[b]] = list(members)
+        ufo.groups[kern2[b]] = list(members)
+    for (a, b), v in auto_kern({n: W["glyphs"][n] for n in W["kern"]}).items():
+        ufo.kerning[(kern1.get(a, a), kern2.get(b, b))] = v
 
     path = os.path.join(ufo_dir, f"{FAMILY}-{style}.ufo")
     if os.path.exists(path):

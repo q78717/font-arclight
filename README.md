@@ -18,7 +18,7 @@ Arclight is a monoline display typeface built from arcs and straights only. Ever
 
 ## Character set
 
-The 91 characters cover basic Latin letters, figures, and common punctuation and symbols, with kerning in every weight. There are no accented letters yet. Arclight is a display face, and it reads best at 24 px and up.
+Arclight covers the Google Fonts Latin Core set (Latin-1 and Latin Extended-A: about 230 characters, including accented letters for Western, Central and Eastern European languages), with kerning and mark positioning in every weight. Arclight is a display face, and it reads best at 24 px and up.
 
 ![Glyph set](documentation/images/glyphs.png)
 

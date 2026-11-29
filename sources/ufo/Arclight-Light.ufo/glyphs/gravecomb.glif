@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="gravecomb" format="2">
+  <unicode hex="0300"/>
+  <anchor x="0" y="474" name="_top"/>
+  <outline>
+    <contour>
+      <point x="-20" y="567" type="line" smooth="yes"/>
+      <point x="-30" y="580"/>
+      <point x="-42" y="569" type="qcurve" smooth="yes"/>
+      <point x="-54" y="559"/>
+      <point x="-44" y="547" type="qcurve" smooth="yes"/>
+      <point x="20" y="470" type="line" smooth="yes"/>
+      <point x="30" y="458"/>
+      <point x="42" y="468" type="qcurve" smooth="yes"/>
+      <point x="54" y="478"/>
+      <point x="44" y="491" type="qcurve" smooth="yes"/>
+    </contour>
+  </outline>
+</glyph>
