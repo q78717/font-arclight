@@ -28,6 +28,7 @@ from fontTools.agl import UV2AGL
 from fontTools.misc.transform import Transform
 from fontTools.svgLib.path import parse_path
 from font_tools.metrics import apply as apply_vertical_metrics, ink_extents
+from font_tools.kern import group_kerning, kern_pairs, profile as kern_profile
 from ufoLib2.objects import Anchor, Component
 import unicodedata
 
@@ -530,41 +531,14 @@ def profile(contours, rows):
     """Leftmost and rightmost ink per scanline, widened over KERN_WINDOW."""
     flat = _Flat()
     draw_contours(flat, contours)
-    L = np.full(rows.shape, np.inf)
-    R = np.full(rows.shape, -np.inf)
-    for c in flat.contours:
-        pts = np.array(c + [c[0]], dtype=float)
-        for xa, ya, xb, yb in zip(pts[:-1, 0], pts[:-1, 1], pts[1:, 0], pts[1:, 1]):
-            m = (rows >= min(ya, yb)) & (rows <= max(ya, yb))
-            if not m.any():
-                continue
-            xs = xa if ya == yb else xa + (rows[m] - ya) * (xb - xa) / (yb - ya)
-            L[m] = np.minimum(L[m], xs)
-            R[m] = np.maximum(R[m], xs)
-    k = KERN_WINDOW // KERN_ROWS_STEP
-    Lw, Rw = L.copy(), R.copy()
-    for s in range(1, k + 1):
-        Lw[s:] = np.minimum(Lw[s:], L[:-s])
-        Lw[:-s] = np.minimum(Lw[:-s], L[s:])
-        Rw[s:] = np.maximum(Rw[s:], R[:-s])
-        Rw[:-s] = np.maximum(Rw[:-s], R[s:])
-    return Lw, Rw
+    return kern_profile(flat.contours, rows, KERN_WINDOW, KERN_ROWS_STEP)
 
 
 def auto_kern(glyphs):
+    """Tighten each pair toward KERN_TARGET (never loosen); pairs on base glyphs."""
     rows = np.arange(-300, 950, KERN_ROWS_STEP, dtype=float)
     prof = {n: (*profile(c, rows), adv) for n, (c, adv) in glyphs.items() if c}
-    kerning = {}
-    for a, (_, Ra, adv) in prof.items():
-        for b, (Lb, _, _) in prof.items():
-            m = np.isfinite(Ra) & np.isfinite(Lb)
-            if not m.any():
-                continue
-            dmin = float(np.min(adv - Ra[m] + Lb[m]))
-            kv = -int(round(min(KERN_MAX, KERN_FACTOR * (dmin - KERN_TARGET)) / 2.0) * 2)
-            if kv <= -KERN_MIN:
-                kerning[(a, b)] = kv
-    return kerning
+    return kern_pairs(prof, KERN_TARGET, KERN_FACTOR, KERN_MAX, KERN_MIN, loosen=False)
 
 
 def offset(contours, dx, dy):
@@ -737,13 +711,11 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     ufo.lib["public.openTypeCategories"] = {n: "mark" if n in marks else "base" for n in W["order"]}
     ufo.features.text = features()
     # Accented letters kern like their base letter: one group per base, pairs on the base.
-    kern1 = {b: f"public.kern1.{b}" for b in W["groups"]}
-    kern2 = {b: f"public.kern2.{b}" for b in W["groups"]}
-    for b, members in W["groups"].items():
-        ufo.groups[kern1[b]] = list(members)
-        ufo.groups[kern2[b]] = list(members)
-    for (a, b), v in auto_kern({n: W["glyphs"][n] for n in W["kern"]}).items():
-        ufo.kerning[(kern1.get(a, a), kern2.get(b, b))] = v
+    plist, kerning = group_kerning(auto_kern({n: W["glyphs"][n] for n in W["kern"]}), W["groups"])
+    for g, members in plist.items():
+        ufo.groups[g] = members
+    for pair, v in kerning.items():
+        ufo.kerning[pair] = v
 
     path = os.path.join(ufo_dir, f"{FAMILY}-{style}.ufo")
     if os.path.exists(path):
