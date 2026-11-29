@@ -9,10 +9,5 @@
 - Built with Google's toolchain: `sources/build_arclight.py` writes the UFO sources and `gftools builder` compiles and hints them
 - FontBakery and fontspector (Google Fonts profile): 0 FAILs
 
-**Files**
-- `ttf/`: `Arclight-Light.ttf`, `Arclight-Regular.ttf`, `Arclight-Bold.ttf` for desktop apps
-- `webfonts/`: the same three as `.woff2` for websites
-- `Arclight-Specimen.html`: self-contained interactive specimen, works offline
-- `OFL.txt`: SIL Open Font License 1.1
-
-Arclight is a display face. It reads best at 24 px and up.
+**What's in the zip**
+_Generated from the fonts when the release is published (`font-tools release-notes`)._
