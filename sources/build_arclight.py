@@ -274,6 +274,7 @@ WEIGHTS = [  # style name, stroke width (design units), usWeightClass
     ("Regular", 7.5, 400),
     ("Bold",   12.0, 700),
 ]
+UNDERLINE = round(7.5 * SCALE)   # the Regular stroke width, in font units
 
 # Outline cleanup (Google Fonts outline checks)
 CONIC_TOL = 2.0         # conic -> quadratic tolerance; gives 45-degree pieces on round caps and joins
@@ -719,7 +720,7 @@ def write_ufo(style, stroke_w, weight_class, W, metrics, ufo_dir):
     info.openTypeOS2WeightClass = weight_class
     info.openTypeOS2WidthClass = 5
     info.postscriptUnderlinePosition = -120
-    info.postscriptUnderlineThickness = round(stroke_w * SCALE)
+    info.postscriptUnderlineThickness = UNDERLINE   # one value for the family (opentype/family/underline_thickness)
     info.postscriptIsFixedPitch = False
     info.postscriptFontName = f"{FAMILY}-{style}"
 
