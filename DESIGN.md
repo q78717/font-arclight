@@ -29,7 +29,7 @@ font-arclight/
 ├── README.md
 ├── requirements.in / requirements.txt / requirements-qa.txt
 ├── documentation/
-│   ├── article/                  # Article image
+│   ├── article/                  # Google Fonts article (ARTICLE.en_us.html) and its image
 │   ├── images/                   # README images
 │   └── specimen/index.html       # Self-contained interactive specimen
 ├── fonts/
