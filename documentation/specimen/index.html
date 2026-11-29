@@ -224,6 +224,7 @@ document.getElementById("gNu").innerHTML = [...nu].map(cell).join("");
     if (t === "light" || t === "dark") r.setAttribute("data-theme", t);
     else r.removeAttribute("data-theme");
   });
+  // Ask the wrapper for its theme once listening, so frame load timing can't drop it.
   if (r.classList.contains("rv-embedded")) {
     try { window.parent.postMessage({ type: "rv-theme-ready" }, "https://q78717.github.io"); } catch (e) {}
   }
