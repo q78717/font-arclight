@@ -46,7 +46,7 @@ from arc_stroker import stroke_compatible
 import unicodedata
 
 FAMILY = "Arclight"
-VERSION = "1.000"
+VERSION = "1.100"
 REPO_URL = "https://github.com/q78717/font-arclight"
 COPYRIGHT = f"Copyright 2026 The {FAMILY} Project Authors ({REPO_URL})"
 SCALE, BASELINE, UPM = 6.4, 130, 1000

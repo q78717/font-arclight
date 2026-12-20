@@ -1,4 +1,7 @@
-**Arclight 1.000** is ready for Google Fonts.
+**Arclight 1.100** adds a variable font and is ready for Google Fonts.
+
+**New in 1.100**
+- Variable font `Arclight[wght].ttf` (plus `.woff2`): one file covering every weight from Light 300 to Bold 700, built from compatible masters that keep their overlaps
 
 **What's in it**
 - Three weights (Light 300, Regular 400, Bold 700) stroked from one set of monoline skeletons
