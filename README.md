@@ -6,6 +6,19 @@ Arclight is a monoline display typeface built from arcs and straights only. Ever
 
 **[Download the fonts](https://github.com/q78717/font-arclight/releases/latest)** · open `documentation/specimen/index.html` for the interactive specimen
 
+## Goals
+- Arclight: a monoline display typeface from arcs and straights, free under the SIL Open Font License.
+- Built reproducibly from source with the shared font-tools pipeline.
+- Accepted into Google Fonts.
+
+## Features
+- Light, Regular and Bold statics plus a variable font (wght 300–700).
+- One centre-line stroke with round caps and joins: no contrast.
+- Interactive specimen in `documentation/specimen/`.
+
+## Status
+Version 1.100 with the variable font released 2026-12-19; ready for a Google Fonts submission. Open items: `todos.md`, section "font-arclight".
+
 ## Weights
 
 ![Light, Regular and Bold](documentation/images/weights.png)
